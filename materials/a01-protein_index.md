@@ -1,6 +1,6 @@
 # Protein Index
 
----
+--------------------------------------------------------------------------------
 
 ## Vitamin D Receptor (VDR)
 
@@ -16,7 +16,7 @@ Functions as a **ligand-activated transcription factor**, forming heterodimers w
 
 - Database search and structure retrieval
 
----
+--------------------------------------------------------------------------------
 
 ## p53 Tumour Suppressor
 
@@ -34,7 +34,7 @@ Functions as a **homotetramer**, binding DNA and activating repair genes.
 - Heterodimer prediction with MDM2
 - Homotetramer bound to DNA
 
----
+--------------------------------------------------------------------------------
 
 ## MDM2 (E3 Ubiquitin Ligase)
 
@@ -43,34 +43,34 @@ Functions as a **homotetramer**, binding DNA and activating repair genes.
 
 **Description:**
 
-An **E3 ubiquitin ligase** that binds to p53’s transactivation domain and promotes its **proteasomal degradation**, acting as a negative regulator of p53.
+An **E3 ubiquitin ligase** that binds to p53's transactivation domain and promotes its **proteasomal degradation**, acting as a negative regulator of p53.
 Plays a central role in balancing cell growth and apoptosis, and is a key target in cancer research.
 
 **Used to demonstrate:**
 
 - Heterodimer prediction with p53
 
----
+--------------------------------------------------------------------------------
 
 ## WhiB6
 
 - **UniProt ID:** [P9WF37](https://www.uniprot.org/uniprotkb/P9WF37)
-- **PDB link:** [8D5V](https://www.rcsb.org/structure/8D5V) (heterodimer with SigmaA-R4–RNAP Beta-Flap Tip Chimera)
+- **PDB link:** [8D5V](https://www.rcsb.org/structure/8D5V) (heterodimer with SigmaA-R4--RNAP Beta-Flap Tip Chimera)
 
 **Description:**
 
 A small **redox-sensing transcriptional regulator** from *Mycobacterium tuberculosis*.
-Part of the WhiB family (WhiB1–WhiB7).
-Binds a **[4Fe–4S] iron–sulfur cluster**, interacts with RNA polymerase and sigma factors, and may modulate gene expression in response to redox state.
+Part of the WhiB family (WhiB1--WhiB7).
+Binds a **[4Fe–4S] iron--sulfur cluster**, interacts with RNA polymerase and sigma factors, and may modulate gene expression in response to redox state.
 
 **Used to demonstrate:**
 
 - Monomer prediction
 - Heterodimer prediction
 
----
+--------------------------------------------------------------------------------
 
-## SigmaA-R4–RNAP Beta-Flap Tip Chimera
+## SigmaA-R4--RNAP Beta-Flap Tip Chimera
 
 - **UniProt ID:** *Not assigned (engineered construct)*
 - **PDB link:** [8D5V](https://www.rcsb.org/structure/8D5V) (heterodimer with whiB6)
@@ -78,13 +78,13 @@ Binds a **[4Fe–4S] iron–sulfur cluster**, interacts with RNA polymerase and 
 **Description:**
 
 A **chimeric fusion** combining the **region 4 (R4)** of *Mycobacterium tuberculosis* **sigma factor A (SigA)** with the **beta-flap tip** of RNA polymerase.
-Designed to study sigma factor–RNAP interactions and WhiB6 binding.
+Designed to study sigma factor--RNAP interactions and WhiB6 binding.
 
 **Used to demonstrate:**
 
 - Heterodimer with WhiB6
 
----
+--------------------------------------------------------------------------------
 
 ## Bacteriophage PA1c gp2 (ChmB-like protein)
 
@@ -102,7 +102,7 @@ Part of a protective "phage nucleus" that shields viral DNA from host defences.
 - Monomer prediction
 - Homodimer prediction
 
----
+--------------------------------------------------------------------------------
 
 ## Estrogen Receptor (ERα)
 

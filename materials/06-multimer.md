@@ -1,6 +1,6 @@
 # Predicting protein complexes
 
-:::{.callout-tip}
+::: {.callout-tip}
 #### Learning Objectives
 
 - Prepare inputs correctly for multimer predictions using ColabFold (AlphaFold2) and AlphaFold Server (AlphaFold3).
@@ -92,11 +92,11 @@ Multimer predictions also report global confidence metrics:
 
 Typical interpretations are:
 
-| Score      | Interpretation              |
-| ---------- | --------------------------- |
-| pTM > 0.5  | overall fold likely correct |
-| ipTM > 0.7 | interface likely reliable   |
-| ipTM < 0.5 | interface uncertain         |
+  | Score      | Interpretation              |
+  | ---------- | --------------------------- |
+  | pTM > 0.5  | overall fold likely correct |
+  | ipTM > 0.7 | interface likely reliable   |
+  | ipTM < 0.5 | interface uncertain         |
 
 These scores should always be interpreted **together with the PAE matrix and structural inspection**.
 
@@ -156,7 +156,6 @@ The `pair_mode` parameter determines how this information is used.
   - paired sequences when available to infer interactions.
 
 This is usually the **recommended option**, as it balances folding accuracy with interface prediction.
-
 :::
 
 ## Evaluating predicted interfaces
@@ -176,10 +175,9 @@ Confidence scores and biological knowledge should therefore always be used toget
 
 ## Exercises
 
-**Reminder:**
-In this exercise series you are investigating the structure of the amphioxus estrogen receptor and comparing it with experimentally determined human ER structures.
+**Reminder:** In this exercise series you are investigating the structure of the amphioxus estrogen receptor and comparing it with experimentally determined human ER structures.
 
-:::{.callout-exercise}
+::: {.callout-exercise}
 #### Multimer prediction
 
 The estrogen receptor (ER) forms a homodimer upon ligand binding.
@@ -202,8 +200,7 @@ RLKALIDALDVKEGEHRGEENHPTGQQAGNWQEISNPELIESVSSLVDRELTGIICWGKKIPGYSKLSLNDQVLLMESTW
 2. Compare this prediction with the [preprocessed ColabFold homodimer prediction](https://colab.research.google.com/drive/1XjruIlJemTiVLeOQnipCMZ-GW4YMENch?usp=sharing).
    Identify regions of lower confidence in each model and compare the global scores.
 
-:::{.callout-answer}
-
+::::: {.callout-answer}
 1. AlphaFold3 homodimer prediction:
 
    - **pTM ≈ 0.80**, indicating high confidence in the overall fold of the complex.
@@ -225,10 +222,10 @@ RLKALIDALDVKEGEHRGEENHPTGQQAGNWQEISNPELIESVSSLVDRELTGIICWGKKIPGYSKLSLNDQVLLMESTW
 
 Even when individual monomer folds are well-predicted, interface confidence can vary.
 pTM/ipTM and PAE scores help assess the reliability of predicted oligomers.
-:::
+:::::
 :::
 
-:::{.callout-exercise}
+::: {.callout-exercise}
 #### Assessing dimer interfaces with `alphafold contacts`
 
 We will examine the **interface residues** in more detail using the PAE matrix from our prediction.
@@ -246,20 +243,18 @@ alphafold pae #1 palette paegreen file fold_er_amphioxus_lbd_homodimer_af3_full_
 
 1. Use the ChimeraX command `alphafold contacts` to highlight residues forming the putative interface in the amphioxus prediction.
 
-:::{.callout-answer}
-
+::::: {.callout-answer}
 1. To analyse the predicted amphioxus dimer interface:
 
-    ```chimerax
-    alphafold contacts #1/A to #1/B distance 5 palette paegreen
-    ```
+   ```chimerax
+   alphafold contacts #1/A to #1/B distance 5 palette paegreen
+   ```
 
-   - This adds _pseudobonds_ between the residues in chain A contacting residues in chain B within a distance threshold of ~5 Å.
-
+   - This adds *pseudobonds* between the residues in chain A contacting residues in chain B within a distance threshold of ~5 Å.
+:::::
 :::
-:::
 
-:::{.callout-exercise}
+::: {.callout-exercise}
 #### Co-folding the full receptor with DNA
 
 In previous exercises we predicted individual domains of the estrogen receptor and examined their structures separately.
@@ -282,33 +277,34 @@ This illustrates how co-folding with binding partners can resolve otherwise ambi
 
 **Tasks:**
 
-1. Submit **two copies of the full amphioxus ER sequence** to the AlphaFold Server (AlphaFold3) to predict the receptor dimer. The sequence is given below, or you can retrieve it from [UniProt entry B3V8B7](https://www.uniprot.org/uniprotkb/B3V8B7/entry))
+1. Submit **two copies of the full amphioxus ER sequence** to the AlphaFold Server (AlphaFold3) to predict the receptor dimer.
+   The sequence is given below, or you can retrieve it from [UniProt entry B3V8B7](https://www.uniprot.org/uniprotkb/B3V8B7/entry))
 
    - Examine the **PAE matrix**, focusing on the interactions between the two DNA-binding domains.
 
    - What does the cross-PAE suggest about the relative positioning of the two DBDs?
 
-    ```sequence
-    MPPPKRPKNGPTRAEQFLDKPTDPLEAIIRRSLLSEPGQKQESDKSPGKSPGGSSAVPFS
-    VPHGQPIMLASHMGISRSQGHQTGTRAMAQQPRHAGGSDGVHNGHTRSHQEPQQLLVGMV
-    SPVMMQNGFMYHPSSVNMGEKGILHQQNMLQPHPMAHGEGGSRHKGAGQYFSSINYVPGP
-    NGWAMAYPDIHIIPPQGQTPRMTTPTKAALKQSPMSPVMSVHGMRQNGRIQNGMMQQHHH
-    PDILTLRNGGRIQVGQVGDLCPDQFSKGRDSPASSGSSIENNQPQVKELDNKARAVCRVC
-    GDHASGFHYGVWSCEGCKAFFKRSIQQGQTDYICPGTNQCTIDRNRRKSCQACRYRKCLM
-    VGMTKDGRRSGERRGPRKKRTHNQIDVSSTADSCKSSVSPLPSSASAFDKSRSASPTENN
-    SFDSDGDSSTGRELRTASHQRLKALIDALDVKEGEHRGEENHPTGQQAGNWQEISNPELI
-    ESVSSLVDRELTGIICWGKKIPGYSKLSLNDQVLLMESTWLDLLILDLVWCSIRHKGEKL
-    LLSGGVLVNRNTISNRRNNSSGDDMEVLEMCDQILSIATKFYEFDLQRREYLCLKAITLV
-    HGSLKGLESDTQVRQLQDDLTDALMDVCSERHALGSRRPAKMLLLLSHLRQVSARASSHL
-    GAVRNGLKVPLYDILLDILTDQVSEGQRDQQAGHHEVASSPEKER
-    ```
+   ```sequence
+   MPPPKRPKNGPTRAEQFLDKPTDPLEAIIRRSLLSEPGQKQESDKSPGKSPGGSSAVPFS
+   VPHGQPIMLASHMGISRSQGHQTGTRAMAQQPRHAGGSDGVHNGHTRSHQEPQQLLVGMV
+   SPVMMQNGFMYHPSSVNMGEKGILHQQNMLQPHPMAHGEGGSRHKGAGQYFSSINYVPGP
+   NGWAMAYPDIHIIPPQGQTPRMTTPTKAALKQSPMSPVMSVHGMRQNGRIQNGMMQQHHH
+   PDILTLRNGGRIQVGQVGDLCPDQFSKGRDSPASSGSSIENNQPQVKELDNKARAVCRVC
+   GDHASGFHYGVWSCEGCKAFFKRSIQQGQTDYICPGTNQCTIDRNRRKSCQACRYRKCLM
+   VGMTKDGRRSGERRGPRKKRTHNQIDVSSTADSCKSSVSPLPSSASAFDKSRSASPTENN
+   SFDSDGDSSTGRELRTASHQRLKALIDALDVKEGEHRGEENHPTGQQAGNWQEISNPELI
+   ESVSSLVDRELTGIICWGKKIPGYSKLSLNDQVLLMESTWLDLLILDLVWCSIRHKGEKL
+   LLSGGVLVNRNTISNRRNNSSGDDMEVLEMCDQILSIATKFYEFDLQRREYLCLKAITLV
+   HGSLKGLESDTQVRQLQDDLTDALMDVCSERHALGSRRPAKMLLLLSHLRQVSARASSHL
+   GAVRNGLKVPLYDILLDILTDQVSEGQRDQQAGHHEVASSPEKER
+   ```
 
 2. Next, submit the same **two ER sequences together with an estrogen response element (ERE) DNA sequence**.
    Use the following DNA sequence:
 
-    ```sequence
-    CCAGGTCACAGTGACCTG
-    ```
+   ```sequence
+   CCAGGTCACAGTGACCTG
+   ```
 
    - **Hint:** AlphaFold3 expects double-stranded DNA.
      You therefore need to include both this strand and its **reverse complement** as two DNA chains.
@@ -317,26 +313,25 @@ This illustrates how co-folding with binding partners can resolve otherwise ambi
 
 3. Compare the two predictions:
 
-   - How does the confidence of the **DBD–DBD interface** change when DNA is included?
+   - How does the confidence of the **DBD--DBD interface** change when DNA is included?
    - What does this tell you about the role of DNA in stabilising the receptor complex?
 
 4. Load the co-folded complex in ChimeraX to inspect the predicted structure.
 
-    ```chimerax
-    close
-    cd ~/Course_Materials/er_amphioxus/full_homodimer_dna_complex_af3/
-    open fold_er_amphioxus_full_homodimer_dna_complex_af3_model_0.cif
-    color bychain
-    cartoon hide nucleic
-    nucleotides atoms
-    style nucleic sphere
-    ```
+   ```chimerax
+   close
+   cd ~/Course_Materials/er_amphioxus/full_homodimer_dna_complex_af3/
+   open fold_er_amphioxus_full_homodimer_dna_complex_af3_model_0.cif
+   color bychain
+   cartoon hide nucleic
+   nucleotides atoms
+   style nucleic sphere
+   ```
 
    - What do you observe about the positioning of the two DNA-binding domains relative to the DNA?
    - It may help to import UniProt annotations (ID: B3V8B7) and colour the DBDs to identify them more easily.
 
-:::{.callout-answer}
-
+::::: {.callout-answer}
 1. When predicting the **ER homodimer without DNA**, the model shows:
 
    - good confidence for the **ligand-binding domain dimer**
@@ -359,37 +354,36 @@ This illustrates how co-folding with binding partners can resolve otherwise ambi
 
 3. We import UniProt annotations (ID: B3V8B7):
 
-    ```chimerax
-    open B3V8B7 from uniprot format uniprot
-    ```
+   ```chimerax
+   open B3V8B7 from uniprot format uniprot
+   ```
 
    - From the annotation panel, we select "domain" → "Nuclear receptor", which highlights residues 294-370.
      Based on this, we assign distinct colours to the different parts of each chain for easier visualisation:
 
-    ```chimerax
-    color /A steelblue
-    color /B royalblue
-    color /A:294-370 gold
-    color /B:294-370 coral
-    ```
+   ```chimerax
+   color /A steelblue
+   color /B royalblue
+   color /A:294-370 gold
+   color /B:294-370 coral
+   ```
 
 ![](images/er_full_complex_coloured.png){width=50% fig-align="center"}
 
 From this analysis, we can see that:
 
-   - the two DBDs insert recognition helices into the **major groove of the DNA**
-   - each domain binds one half of the response element
-   - the two domains make a small interface while bound to DNA.
+- the two DBDs insert recognition helices into the **major groove of the DNA**
+- each domain binds one half of the response element
+- the two domains make a small interface while bound to DNA.
 
-This behaviour reflects the biological mechanism of nuclear receptors:
-the **ligand-binding domains drive dimerisation**, while the **DNA-binding domains are positioned by the DNA response element itself**.
+This behaviour reflects the biological mechanism of nuclear receptors: the **ligand-binding domains drive dimerisation**, while the **DNA-binding domains are positioned by the DNA response element itself**.
 
 The high PAE between the DBDs in the absence of DNA is not a modelling failure - it reflects a real biological property.
 The domains only adopt a stable relative orientation when DNA is present, and including the DNA sequence in the prediction provides the constraint needed to resolve the complex.
-:::
+:::::
 :::
 
-:::{.callout-exercise}
+::: {.callout-exercise}
 #### Full receptor complex comparison with human structures
 
 Open the AlphaFold3 prediction of the full complex:
@@ -424,28 +418,27 @@ Looking at the output of `info models` you will see that we now have three sub-m
 
 1. Use the commands below to import the human ligand-binding dimer (PDB: 1ERE, chains A and B), and then align it with model `#1.1` (the LBD domain).
 
-    ```chimerax
-    open 1ERE
-    delete #2/C-F
-    hide #2 atoms
-    cartoon #2
-    colour #2 gold
-    ```
+   ```chimerax
+   open 1ERE
+   delete #2/C-F
+   hide #2 atoms
+   cartoon #2
+   colour #2 gold
+   ```
 
 2. Use the commands below to import the human DNA-binding dimer (PDB: 1HCQ), and then align it with model `#1.2` (the DBD domain).
 
-    ```chimerax
-    open 1HCQ
-    delete #3/C-H
-    hide #3 atoms
-    cartoon #3
-    colour #3 gold
-    ```
+   ```chimerax
+   open 1HCQ
+   delete #3/C-H
+   hide #3 atoms
+   cartoon #3
+   colour #3 gold
+   ```
 
 What is your conclusion about the ability of AlphaFold3 to predict the full complex structure?
 
-:::{.callout-answer}
-
+::::: {.callout-answer}
 We align each of the human structures to our models:
 
 ```chimerax
@@ -472,7 +465,7 @@ Several observations can be made from this comparison:
 Taken together, these results show that AlphaFold3 is able to reconstruct the overall architecture of a multi-component complex by combining several sources of information: the intrinsic fold of each domain, the dimerisation interface of the LBD, and the structural constraints imposed by DNA binding.
 
 This final comparison also illustrates a broader principle in structural bioinformatics: **structural features that are critical for function are often conserved across large evolutionary distances**, even when the underlying amino acid sequences differ substantially.
-:::
+:::::
 :::
 
 ## Summary

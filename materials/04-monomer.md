@@ -59,8 +59,10 @@ Controls whether the model uses **structural templates**.
 
 Options:
 
-- `none` - no templates (pure de novo prediction). Fastest and ideal when no homologous structure exists.
-- `pdb100` - search PDB for structural templates. Improves accuracy if close homologues exist.
+- `none` - no templates (pure de novo prediction).
+  Fastest and ideal when no homologous structure exists.
+- `pdb100` - search PDB for structural templates.
+  Improves accuracy if close homologues exist.
 - `custom` - user-provided templates
 
 #### Parameter: `msa_mode`
@@ -159,11 +161,11 @@ Broadly, these scores fall into two categories:
 Both are useful, but they answer different questions.
 The following table summarises these scores, with details in the following sections:
 
-| Metric | What it measures             | Range         | Interpretation                                                              |
-| ------ | ---------------------------- | ------------- | --------------------------------------------------------------------------- |
-| pLDDT  | Local per-residue confidence | 0-100         | High = accurate local geometry<br>Low = uncertain or disordered region      |
-| PAE    | Pairwise positional error    | angstroms (A) | Low = confident domain relationships<br>High = uncertain domain orientation |
-| pTM    | Global fold accuracy         | 0-1           | >0.5 → overall fold likely correct<br><0.5 → unreliable model               |
+  | Metric | What it measures             | Range         | Interpretation                                                              |
+  | ------ | ---------------------------- | ------------- | --------------------------------------------------------------------------- |
+  | pLDDT  | Local per-residue confidence | 0-100         | High = accurate local geometry<br>Low = uncertain or disordered region      |
+  | PAE    | Pairwise positional error    | angstroms (A) | Low = confident domain relationships<br>High = uncertain domain orientation |
+  | pTM    | Global fold accuracy         | 0-1           | >0.5 → overall fold likely correct<br><0.5 → unreliable model               |
 
 ### Global confidence scores
 
@@ -177,11 +179,11 @@ The score ranges from **0 to 1**.
 
 Typical interpretation:
 
-| pTM     | Interpretation              |
-| ------- | --------------------------- |
-| >0.7    | very reliable fold          |
-| 0.5-0.7 | likely correct overall fold |
-| <0.5    | unreliable prediction       |
+  | pTM     | Interpretation              |
+  | ------- | --------------------------- |
+  | >0.7    | very reliable fold          |
+  | 0.5-0.7 | likely correct overall fold |
+  | <0.5    | unreliable prediction       |
 
 This score is particularly useful when comparing **multiple predicted models**.
 
@@ -192,12 +194,12 @@ This value provides a quick summary of model quality.
 
 Typical interpretation:
 
-| Avg pLDDT | Interpretation                 |
-| --------- | ------------------------------ |
-| >90       | very high confidence model     |
-| 70-90     | good model                     |
-| 50-70     | uncertain structure            |
-| <50       | likely disordered or incorrect |
+  | Avg pLDDT | Interpretation                 |
+  | --------- | ------------------------------ |
+  | >90       | very high confidence model     |
+  | 70-90     | good model                     |
+  | 50-70     | uncertain structure            |
+  | <50       | likely disordered or incorrect |
 
 However, average values can hide local properties of the prediction.
 A model may have a high average pLDDT while still containing **poorly predicted loops or flexible regions**.
@@ -216,12 +218,12 @@ Scores range from **0 to 100**.
 
 Typical interpretation:
 
-| pLDDT | Confidence           |
-| ----- | -------------------- |
-| >90   | very high confidence |
-| 70-90 | confident            |
-| 50-70 | low confidence       |
-| <50   | likely disordered    |
+  | pLDDT | Confidence           |
+  | ----- | -------------------- |
+  | >90   | very high confidence |
+  | 70-90 | confident            |
+  | 50-70 | low confidence       |
+  | <50   | likely disordered    |
 
 AlphaFold stores pLDDT values in the **B-factor column** of the structure file (`.pdb`/`.cif`).
 ChimeraX can colour residues using this information, as we will see below.
@@ -233,7 +235,7 @@ It is usually shown as a **matrix heatmap**.
 
 This score answers a different question:
 
-> How confident is the model about the _relative positions_ of different parts of the protein?
+> How confident is the model about the *relative positions* of different parts of the protein?
 
 Here, lower values are better, and typical patterns include:
 
@@ -242,7 +244,7 @@ Here, lower values are better, and typical patterns include:
 
 High PAE between domains often indicates that the domains fold correctly but their **relative orientation is flexible or uncertain**.
 
-:::{.callout-note}
+::: {.callout-note}
 #### How are these scores calculated?
 
 AlphaFold learns to estimate its own prediction confidence during training.
@@ -300,7 +302,6 @@ We use the `open` command to load the structure into ChimeraX:
 ```bash
 open p53_human/p53_monomer_af2/p53_monomer_af2_7c637_unrelaxed_rank_001_alphafold2_ptm_model_1_seed_000.pdb
 ```
-
 :::
 
 Once loaded, the structure appears in the main viewer.
@@ -354,7 +355,6 @@ alphafold pae #1 palette paegreen file p53_human/p53_monomer_af3/fold_p53_monome
 ```bash
 alphafold pae #1 palette paegreen file p53_human/p53_monomer_af2/p53_monomer_af2_7c637_scores_rank_001_alphafold2_ptm_model_1_seed_000.json
 ```
-
 :::
 
 ChimeraX will display the matrix as a heatmap.
@@ -385,7 +385,7 @@ You can use this attribute to select or recolour individual domains later if nee
 You are studying the evolution of the **estrogen receptor (ER)**, a nuclear hormone receptor that regulates gene expression in response to estrogen binding.
 This is a well-studied protein, with important roles in the development of sexual characteristics and in diseases such as breast cancer.
 
-In humans, two genes encode estrogen receptors: _ESR1_ and _ESR2_.
+In humans, two genes encode estrogen receptors: *ESR1* and *ESR2*.
 These proteins contain several well-characterised domains, including a DNA-binding domain (DBD) that recognises specific DNA sequences known as estrogen response elements (EREs), and a ligand-binding domain (LBD) that binds estrogen and other ligands.
 
 ER proteins function as dimers and regulate transcription by binding DNA and recruiting transcriptional machinery.
@@ -395,7 +395,7 @@ ER proteins function as dimers and regulate transcription by binding DNA and rec
 The structure of the human ERα ligand-binding domain has been resolved experimentally (for example PDB 1ERE).
 In this exercise series, you will compare this experimentally determined structure with predicted structures from an evolutionarily distant species.
 
-Based on [Baker et al. (2015)](https://doi.org/10.1016/j.jsbmb.2014.10.020), the most basal lineage known to contain estrogen receptor proteins is the cephalochordate amphioxus (genus _Branchiostoma_), an invertebrate chordate that diverged before vertebrates.
+Based on [Baker et al. (2015)](https://doi.org/10.1016/j.jsbmb.2014.10.020), the most basal lineage known to contain estrogen receptor proteins is the cephalochordate amphioxus (genus *Branchiostoma*), an invertebrate chordate that diverged before vertebrates.
 Studying the ER from amphioxus provides an opportunity to explore how conserved the structure of this protein is across deep evolutionary time.
 For example, the ligand binding domain is only around 35% identical at the sequence level compared to human.
 
@@ -404,21 +404,21 @@ For example, the ligand binding domain is only around 35% identical at the seque
    <figcaption><em>Branchiostoma lanceolatum.</em> Image source: <a href="https://en.wikipedia.org/wiki/Branchiostoma_lanceolatum#/media/File:Branchiostoma_lanceolatum.jpg">Wikimedia</a>.</figcaption>
 </figure>
 
-:::{.callout-exercise}
+::: {.callout-exercise}
 #### Sequence retrieval
 
-Open <a href="https://www.uniprot.org/uniprotkb/B3V8B7/entry" target="_blank">UniProt entry **B3V8B7**</a>, which contains the known information for a ER protein in the species _Branchiostoma floridae_.
+Open <a href="https://www.uniprot.org/uniprotkb/B3V8B7/entry" target="_blank">UniProt entry **B3V8B7**</a>, which contains the known information for a ER protein in the species *Branchiostoma floridae*.
 
 Questions:
 
-1. Examine the AlphaFoldDB structure prediction. What is your assessment of the quality of this prediction?
+1. Examine the AlphaFoldDB structure prediction.
+   What is your assessment of the quality of this prediction?
 
    - Click the link to the AlphaFoldDB entry, where you can also examine the PAE matrix.
 
 3. Can you find the sequence for the ligand-binding domain (LBD) and the DNA-binding domain (DBD)?
 
-:::{.callout-answer}
-
+::::: {.callout-answer}
 1. Examining the [AlphaFoldDB entry for B3V8B7](https://alphafold.ebi.ac.uk/entry/B3V8B7), we can observe that:
 
    - The overall confidence of the model is relatively low, with an average pLDDT = 54.25.
@@ -436,16 +436,16 @@ Questions:
    - A ligand-binding domain (LBD) located at residues **441-682**.
 
    Returning to the AlphaFoldDB entry, highlighting these residue intervals confirms that they correspond to regions with higher pLDDT scores.
-:::
+:::::
 :::
 
-:::{.callout-exercise}
+::: {.callout-exercise}
 #### Structure prediction with AlphaFold3 (AlphaFold Server)
 
 The predicted protein structure on AlphaFoldDB was generated using AlphaFold2.
 We will investigate whether the prediction improves using AlphaFold3.
 
-Submit the ER protein sequence from _Branchiostoma floridae_ to the <a href="https://alphafoldserver.com" target="_blank">AlphaFold Server (AlphaFold3)</a> to predict its structure.
+Submit the ER protein sequence from *Branchiostoma floridae* to the <a href="https://alphafoldserver.com" target="_blank">AlphaFold Server (AlphaFold3)</a> to predict its structure.
 
 Here is the protein sequence retrieved from [UniProt entry B3V8B7](https://www.uniprot.org/uniprotkb/B3V8B7/entry):
 
@@ -470,8 +470,7 @@ GAVRNGLKVPLYDILLDILTDQVSEGQRDQQAGHHEVASSPEKER
 2. How does this prediction compare with the AlphaFoldDB (AlphaFold2) model?
 3. What strategy would you use for further structural analysis of this protein?
 
-:::{.callout-answer}
-
+::::: {.callout-answer}
 1. The prediction has a pTM = 0.38, indicating low overall confidence in the global arrangement of the protein.
    However, several regions have high pLDDT scores, suggesting that individual domains - particularly the DNA-binding domain and ligand-binding domain - are predicted with good local confidence.
 
@@ -481,10 +480,10 @@ GAVRNGLKVPLYDILLDILTDQVSEGQRDQQAGHHEVASSPEKER
 
 3. A sensible next step would be to focus on the structured domains rather than the full-length protein.
    For example, the DNA-binding domain and ligand-binding domain could be analysed separately or compared with experimentally determined structures of homologous proteins.
-:::
+:::::
 :::
 
-:::{.callout-exercise}
+::: {.callout-exercise}
 #### Structure prediction with AlphaFold2 (ColabFold)
 
 ColabFold is a user-friendly implementation of AlphaFold2 that runs on Google Colab.
@@ -495,7 +494,7 @@ As running predictions with the free ColabFold can take some time, for this exer
 - [Run 1](https://colab.research.google.com/drive/1yWi3xDWQ7Vk7Uoz1mRBFTnuZ3NFQtl8J?usp=sharing) - used default settings
 - [Run 2](https://colab.research.google.com/drive/1hSzm1NeXSlsXCEyyqAmnQNjrFR5lCj9T?usp=sharing) - changed `num_relax`, `template_mode`, `num_recycles` and `num_seeds`
 
-These predictions focused on the LBD domain of the ER from _Branchiostoma floridae_, which is annotated as residues 441-682 on UniProt B3V8B7.
+These predictions focused on the LBD domain of the ER from *Branchiostoma floridae*, which is annotated as residues 441-682 on UniProt B3V8B7.
 To ensure the full domain was included, a few flanking residues were included in the prediction (residues 420-705):
 
 ```sequence
@@ -514,8 +513,7 @@ NGLKVPLYDILLDILTDQVSEGQRDQQAGHHEVASSPEKER
 3. Compare the graphs with **"Predicted LDDT per position"** and **"Sequence coverage"** to assess why some regions have low pLDDT.
 4. Open the top-ranked model from run 1 in ChimeraX and explore the confidence scores and PAE matrix.
 
-:::{.callout-answer}
-
+::::: {.callout-answer}
 1. Run 1 used default settings, while run 2 used the following:
 
    - `num_relax = 1` → relax only the top-ranked model
@@ -544,20 +542,20 @@ These are both very similar, but run 2 has slightly higher confidence scores, su
 
 4. We can open the model in ChimeraX with the following commands:
 
-    ```bash
-    close
-    cd ~/Course_Materials/er_amphioxus/lbd_monomer_af2_run1/
-    open er_amphioxus_lbd_monomer_af2_run1_a80a1_unrelaxed_rank_001_alphafold2_ptm_model_2_seed_000.pdb
-    colour byattribute bfactor palette alphafold
-    alphafold pae #1 palette paegreen file er_amphioxus_full_monomer_af2_run1_a80a1_scores_rank_001_alphafold2_ptm_model_2_seed_000.json
-    ```
+   ```bash
+   close
+   cd ~/Course_Materials/er_amphioxus/lbd_monomer_af2_run1/
+   open er_amphioxus_lbd_monomer_af2_run1_a80a1_unrelaxed_rank_001_alphafold2_ptm_model_2_seed_000.pdb
+   colour byattribute bfactor palette alphafold
+   alphafold pae #1 palette paegreen file er_amphioxus_full_monomer_af2_run1_a80a1_scores_rank_001_alphafold2_ptm_model_2_seed_000.json
+   ```
 
    - We initiate a fresh session using `close`.
    - We navigate to the folder where the results are stored using `cd`.
    - We open the top-ranked model (`.pdb` format) using `open`.
    - We colour the structure by pLDDT score using `colour byattribute bfactor palette alphafold`.
    - We open the PAE matrix using `alphafold pae` and colour it with a green palette.
-:::
+:::::
 :::
 
 ## Summary
@@ -585,8 +583,7 @@ These are both very similar, but run 2 has slightly higher confidence scores, su
 
 **Accessible explainers**
 
-- Illustrated AlphaFold
-  [https://elanapearl.github.io/blog/2024/the-illustrated-alphafold/](https://elanapearl.github.io/blog/2024/the-illustrated-alphafold/)
+- Illustrated AlphaFold [https://elanapearl.github.io/blog/2024/the-illustrated-alphafold/](https://elanapearl.github.io/blog/2024/the-illustrated-alphafold/)
 
 - AlphaFold2 is here: what's behind the structure prediction miracle?
   [https://www.blopig.com/blog/2021/07/alphafold-2-is-here-whats-behind-the-structure-prediction-miracle/](https://www.blopig.com/blog/2021/07/alphafold-2-is-here-whats-behind-the-structure-prediction-miracle/)

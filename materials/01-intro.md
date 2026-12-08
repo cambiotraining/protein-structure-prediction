@@ -1,6 +1,6 @@
 # Introduction to protein structure prediction
 
-:::{.callout-tip}
+::: {.callout-tip}
 #### Learning objectives
 
 - Define the concept of protein folding and the levels of protein structure (primary to quaternary).
@@ -10,31 +10,31 @@
 - Summarise the current state of the field and ongoing challenges.
 :::
 
-## Overview 
+## Overview
 
-Proteins do most of the work in a cell. 
-They build structures, catalyse reactions, transmit signals, and control gene expression. 
+Proteins do most of the work in a cell.
+They build structures, catalyse reactions, transmit signals, and control gene expression.
 To do these jobs, proteins must adopt precise three-dimensional shapes.
 
-A protein's **structure determines its function**. 
+A protein's **structure determines its function**.
 Change the shape, and the function often changes too.
 
 This simple idea drives a large area of research: **predicting protein structure from its sequence**.
 
-In these materials we will explore how modern computational methods predict protein structures and complexes. 
+In these materials we will explore how modern computational methods predict protein structures and complexes.
 We will also examine how researchers analyse and interpret these models.
 
 Before we begin, we need a few key ideas.
 
 ## Protein folding and levels of structure
 
-Proteins are chains of amino acids. 
+Proteins are chains of amino acids.
 The order of those amino acids forms the **primary structure**.
 
-Cells build this chain on the ribosome. 
+Cells build this chain on the ribosome.
 At first it looks like a loose thread, but the chain does not stay that way for long, as it eventually folds.
 
-Folding happens because amino acids interact with each other and with water: some attract, some repel, some form bonds. 
+Folding happens because amino acids interact with each other and with water: some attract, some repel, some form bonds.
 These interactions pull the chain into a stable shape.
 
 We usually describe protein structure at four levels.
@@ -85,12 +85,12 @@ Examples include:
 - transcription factor dimers
 - membrane channels
 
-In these materials we will often examine these assemblies. 
+In these materials we will often examine these assemblies.
 They reveal how proteins cooperate to perform biological functions.
 
 ## Why predict protein structures?
 
-Biologists can determine protein structures experimentally. 
+Biologists can determine protein structures experimentally.
 The most common methods include:
 
 - **X-ray crystallography**
@@ -121,7 +121,7 @@ The core problem seems simple:
 > Given an amino acid sequence, predict the structure it will fold into.
 
 In practice, the problem is extremely hard.
-A protein chain can adopt an enormous number of possible shapes. 
+A protein chain can adopt an enormous number of possible shapes.
 Each shape corresponds to a different arrangement of atoms, however, only a few of these shapes are stable.
 
 Predicting the correct fold means finding the **lowest-energy structure** among a vast number of possibilities.
@@ -132,10 +132,10 @@ Early methods relied on two main ideas.
 
 ### Physics-based models
 
-Some approaches attempted to simulate the physics of folding. 
+Some approaches attempted to simulate the physics of folding.
 They calculated forces between atoms and searched for the lowest-energy structure.
 
-In theory this approach should work. 
+In theory this approach should work.
 In practice it demands enormous computing power.
 Even today, simulating full protein folding remains difficult.
 
@@ -143,10 +143,10 @@ Even today, simulating full protein folding remains difficult.
 
 Another approach used **homology**.
 
-Proteins that share similar sequences often share similar structures. 
+Proteins that share similar sequences often share similar structures.
 If researchers already solved the structure of a related protein, they could model the new one by comparison.
 
-This method works well when a close structural relative exists. 
+This method works well when a close structural relative exists.
 But it struggles with proteins that lack known homologues.
 
 ## The CASP experiments
@@ -165,10 +165,10 @@ Then the field changed.
 
 ## Deep learning and AlphaFold
 
-In recent years, machine learning methods have improved many areas of science. 
+In recent years, machine learning methods have improved many areas of science.
 Protein structure prediction is one example.
 
-Deep learning models analyse large datasets of known protein structures and sequences. 
+Deep learning models analyse large datasets of known protein structures and sequences.
 From these data they learn patterns that relate sequence to structure.
 
 One system in particular drew wide attention: **AlphaFold**, developed by DeepMind.
@@ -181,7 +181,7 @@ AlphaFold uses deep neural networks to predict:
 
 It combines these predictions into a final three-dimensional model.
 
-In CASP14 (2020), AlphaFold achieved a level of accuracy close to many experimental structures. 
+In CASP14 (2020), AlphaFold achieved a level of accuracy close to many experimental structures.
 This result marked a major advance in the field.
 
 Since then, researchers have applied AlphaFold and related tools to predict structures across entire proteomes.
@@ -197,11 +197,12 @@ Researchers routinely use predicted models to:
 - design experiments
 - study protein complexes
 
-Tools continue to improve. New systems can predict:
+Tools continue to improve.
+New systems can predict:
 
 - protein multimers
-- protein–DNA interactions
-- protein–ligand complexes
+- protein--DNA interactions
+- protein--ligand complexes
 
 These capabilities allow us to model increasingly realistic biological systems.
 

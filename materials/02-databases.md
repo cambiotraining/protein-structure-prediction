@@ -1,6 +1,6 @@
 # Protein structure databases
 
-:::{.callout-tip}
+::: {.callout-tip}
 #### Learning Objectives
 
 - Describe the main databases that store information about protein structure (UniProt, PDB, CATH, AlphaFoldDB, InterPro)
@@ -13,9 +13,11 @@
 ## Overview
 
 Modern structural biology generates a huge amount of data.
-Researchers solve thousands of new protein structures each year. Computational tools now add millions more predicted structures.
+Researchers solve thousands of new protein structures each year.
+Computational tools now add millions more predicted structures.
 
-These data only become useful if we can **store, organise, and retrieve them efficiently**. For this reason, several public databases collect information about protein sequences, structures, and domains.
+These data only become useful if we can **store, organise, and retrieve them efficiently**.
+For this reason, several public databases collect information about protein sequences, structures, and domains.
 
 ## Why databases matter
 
@@ -146,7 +148,7 @@ This classification helps researchers study:
 - recurring protein folds
 - relationships between distant proteins
 
-In other words, CATH helps answer the question: _Which proteins share similar structures, even if their sequences differ?_
+In other words, CATH helps answer the question: *Which proteins share similar structures, even if their sequences differ?*
 
 ## Choosing the right database
 
@@ -154,13 +156,13 @@ Each database answers different questions.
 
 A useful rule of thumb:
 
-| Task                             | Best database |
-| -------------------------------- | ------------- |
-| Find basic protein information   | UniProt       |
-| Retrieve experimental structures | PDB           |
-| Explore predicted structures     | AlphaFoldDB   |
-| Identify domains and motifs      | InterPro      |
-| Study structural classification  | CATH          |
+  | Task                             | Best database |
+  | -------------------------------- | ------------- |
+  | Find basic protein information   | UniProt       |
+  | Retrieve experimental structures | PDB           |
+  | Explore predicted structures     | AlphaFoldDB   |
+  | Identify domains and motifs      | InterPro      |
+  | Study structural classification  | CATH          |
 
 In practice, researchers often move between several databases during analysis.
 
@@ -236,13 +238,15 @@ Regardless of format, structural files contain several important types of inform
 - **Atomic coordinates:** These lines define the position of every atom in the structure.
   Visualisation software uses these coordinates to build the 3D model.
 
-- **Chain and residue information:** Structures often contain multiple chains. For example: protein chains, DNA strands, ligands, cofactors.
+- **Chain and residue information:** Structures often contain multiple chains.
+  For example: protein chains, DNA strands, ligands, cofactors.
   Chain identifiers allow software to separate these components.
 
 - **Secondary structure annotations:** Many files include annotations that describe secondary structures such as helices and beta strands.
   These annotations help visualisation tools display the protein in cartoon form.
 
-- **Metadata:** Structural files also store experimental information. This includes the method used to solve the structure, the resolution, authors and publication details.
+- **Metadata:** Structural files also store experimental information.
+  This includes the method used to solve the structure, the resolution, authors and publication details.
 
 ### The FASTA format
 
@@ -265,7 +269,7 @@ UniProt allows you to download protein sequences directly in FASTA format for fu
 
 ## Exercises
 
-:::{.callout-exercise}
+::: {.callout-exercise}
 #### Exploring the PDB
 
 - Go to the <a href="https://www.rcsb.org/" target="_blank">RCSB PDB portal</a>
@@ -277,21 +281,19 @@ UniProt allows you to download protein sequences directly in FASTA format for fu
 - What expression system and method was used to determine this structure?
 - Does this protein have any known domains?
 
-:::{.callout-answer}
-
+::::: {.callout-answer}
 Looking at the [PDB entry for 1DB1](https://www.rcsb.org/structure/1DB1), we can see:
 
-- From the **Structure Summary** tab: The structure was determined using X-ray crystallography, and the expression system used was _Escherichia coli_.
+- From the **Structure Summary** tab: The structure was determined using X-ray crystallography, and the expression system used was *Escherichia coli*.
 - From the **Annotations** tab: We can see the "Vitamin D nuclear receptor" domain is annotated for this protein.
 
 We could find further details for the protein, namely specific binding sites from [UniProt entry P11473](https://www.uniprot.org/uniprotkb/P11473/entry), which is linked from the "Structure Summary" tab of the PDB entry.
-
-:::
+:::::
 :::
 
 ## Summary
 
-:::{.callout-tip}
+::: {.callout-tip}
 #### Key Points
 
 - Structural biology relies on a network of databases that store and organise protein information.
@@ -303,7 +305,6 @@ We could find further details for the protein, namely specific binding sites fro
   - **AlphaFoldDB** - predicted protein structures [https://alphafold.ebi.ac.uk/](https://alphafold.ebi.ac.uk/)
   - **InterPro** - domain and motif annotations [https://www.ebi.ac.uk/interpro/](https://www.ebi.ac.uk/interpro/)
   - **CATH** - structural classification of protein folds [https://cathdb.github.io/](https://cathdb.github.io/)
-
 
 - Two main file formats are used to store protein structures:
   - **PDB** - the original file format definition to store three-dimensional structures, which is still used by many applications.

@@ -1,6 +1,6 @@
 # Publication-quality visualisations
 
-:::{.callout-tip}
+::: {.callout-tip}
 #### Learning Objectives
 
 - Create clear and informative molecular visualisations using ChimeraX.
@@ -265,7 +265,7 @@ Tiled views are frequently used in publications to compare related structures un
 
 ## Exercises
 
-:::{.callout-exercise}
+::: {.callout-exercise}
 #### Roll animation
 
 Create a movie of the oestrogen receptor structure rotating 360 degrees around the y-axis.
@@ -273,14 +273,14 @@ Save it as a mp4 file.
 
 ![](images/4j26_roll.gif){fig-align="center"}
 
-:::{.callout-hint}
+::::: {.callout-hint}
 - You can use the `roll` command to rotate the structure around the y-axis.
-- Use the `wait` command to specify how long you want the movie to be in framerates (number of frames per second). From the help for the `roll` command, we can see that by default the frames rotate at 1 degree per frame, so a full 360 degree rotation would take 360 frames.
+- Use the `wait` command to specify how long you want the movie to be in framerates (number of frames per second).
+  From the help for the `roll` command, we can see that by default the frames rotate at 1 degree per frame, so a full 360 degree rotation would take 360 frames.
 - Use the `movie record` and `movie encode` commands to save the movie as an mp4 file.
-:::
+:::::
 
-:::{.callout-answer}
-
+::::: {.callout-answer}
 Here are the commands to create the movie:
 
 ```chimerax
@@ -293,11 +293,10 @@ movie encode er_amphioxus_alignment_roll.mp4 framerate 60
 
 In this case, we have decided to use a framerate of 60 frames per second, so the movie will be 6 seconds long (360 frames / 60 frames per second = 6 seconds).
 If you wanted a slower-rotating movie, you could use a lower framerate (e.g. 30 frames per second), which would make the movie 12 seconds long (360 frames / 30 frames per second = 12 seconds).
-
+:::::
 :::
-:::
 
-:::{.callout-exercise}
+::: {.callout-exercise}
 #### Combining animated views and rocking
 
 Going back to our video transitioning between different views:
@@ -320,10 +319,9 @@ Can you modify the code above, to include a rocking movement after zooming in on
 
 ![](images/4j26_views_rock.gif){fig-align="center"}
 
-:::{.callout-answer}
-
-To achieve this, we add a `rock` command after view 2 and view 3, ensuring to include a `wait` command before stopping the motion. 
-The default `rock` framerate is 136, so we set `wait` to that same number of frames. 
+::::: {.callout-answer}
+To achieve this, we add a `rock` command after view 2 and view 3, ensuring to include a `wait` command before stopping the motion.
+The default `rock` framerate is 136, so we set `wait` to that same number of frames.
 We therefore include the following code after view 2 and view 3:
 
 ```chimerax
@@ -366,19 +364,18 @@ wait 30
 stop
 movie encode 4j26_views_rock.mp4 framerate 30
 ```
-
+:::::
 :::
-:::
 
-:::{.callout-exercise}
+::: {.callout-exercise}
 #### Tiled views
 
 Try to recreate this view of the Oestrogen Receptor complexed with different ligands (PDBs: 1GWR, 5W9C, 4XI3, and 7R62):
 
 ![Figure 1 from [Hancock et al. 2022](https://www.nature.com/articles/s41523-022-00497-9/figures/1). Figure caption from the original publication: "Ligands are shown as spheres with carbon in green, oxygen in red, and nitrogen in blue, helix 12 is colored red, the helix 11–12 loop is colored orange, and coregulator peptide in cyan."](https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41523-022-00497-9/MediaObjects/41523_2022_497_Fig1_HTML.png?as=webp)
 
-- Import all the structures into a new ChimeraX session. 
-- These models each have multiple chains, but we will work with only **chain A** in each structure, plus their respective **ligands**, listed below. 
+- Import all the structures into a new ChimeraX session.
+- These models each have multiple chains, but we will work with only **chain A** in each structure, plus their respective **ligands**, listed below.
   **Create a selection** to only show these chains and ligands, and **delete the rest of the structure**.
   - `1GWR`: bound to the hormone estradiol (residues named `:EST`); also include the coregulator peptide motif (chain `/C`)
   - `5W9C`: bound to the tamoxifen-derived drug 4-hydroxytamoxifen (residues named `:OHT`)
@@ -389,8 +386,7 @@ Try to recreate this view of the Oestrogen Receptor complexed with different lig
 - Show the coregulator peptide motif in cyan.
 - Use the sequence viewer to identify the positions of helix 12 in each structure, and colour it red, and the helix 11-12 loop in orange.
 
-:::{.callout-answer}
-
+::::: {.callout-answer}
 We start by opening the structures of interest:
 
 ```chimerax
@@ -409,7 +405,7 @@ delete ~sel
 select clear
 ```
 
-We have opted to use the OR `|` operator to select multiple chains and ligands at the same time, but you could also do this in multiple steps if you prefer using the `select add` command. 
+We have opted to use the OR `|` operator to select multiple chains and ligands at the same time, but you could also do this in multiple steps if you prefer using the `select add` command.
 
 We then align the structures to each other to ensure similar orientations:
 
@@ -444,7 +440,7 @@ colour #1/C cyan
 ```
 
 To identify the helix positions, we can use the sequence viewer, which highlights the secondary structure of each residue (helices shown as yellow boxes).
-Helix 12 is the last helix of each structure, and these are its positions: 
+Helix 12 is the last helix of each structure, and these are its positions:
 
 ```chimerax
 colour #1/A:537-549 firebrick
@@ -463,11 +459,10 @@ Optionally, we can hide the missing residue labels, which are stored as sub-mode
 hide #1.1.1 #2.1.1 #3.1.1 #4.1.1
 ```
 
-And this gets us close to the original publication: 
+And this gets us close to the original publication:
 
 ![](images/chimerax_tiled_er.png)
-
-:::
+:::::
 :::
 
 <!--

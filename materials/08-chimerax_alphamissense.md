@@ -1,6 +1,6 @@
 # Mapping mutation effects onto structures
 
-:::{.callout-tip}
+::: {.callout-tip}
 #### Learning Objectives
 
 - Visualise predicted protein structures from AlphaFold Database.
@@ -84,7 +84,7 @@ These scores can be loaded directly in ChimeraX.
 open Q9HAB3 from alpha_missense format amiss
 ```
 
-The scores are loaded and a histogram showing the **distribution of mutation impact scores** opens on the side. 
+The scores are loaded and a histogram showing the **distribution of mutation impact scores** opens on the side.
 
 We can add a label to each residue displaying the mutation impact score for every possible mutation:
 
@@ -129,7 +129,7 @@ These regions often correspond to:
 - protein interaction interfaces
 - structurally critical elements of the fold
 
-:::{.callout-warning}
+::: {.callout-warning}
 #### Closing mutation scores
 
 When working with multiple AlphaMissense scores, it's important to either close ChimeraX or close the mutation scores explicitly to avoid confusion between different datasets.
@@ -137,12 +137,11 @@ When working with multiple AlphaMissense scores, it's important to either close 
 ```chimerax
 mutationscores close
 ```
-
 :::
 
 ## Exercises
 
-:::{.callout-exercise}
+::: {.callout-exercise}
 #### Mutation scores for ER
 
 In this exercise we will map predicted mutation sensitivity onto the **human estrogen receptor alpha (ERα)** structure.
@@ -156,42 +155,41 @@ In this exercise we will map predicted mutation sensitivity onto the **human est
 
 What parts of the protein appear most sensitive to mutation?
 
-:::{.callout-answer}
-
+::::: {.callout-answer}
 1. We first load the AlphaFold structure and its associated PAE matrix:
 
-    ```chimerax
-    close
-    alphafold fetch P03372 version 6
-    alphafold pae #1 palette paegreen uniprotId P03372 version 6
-    ```
+   ```chimerax
+   close
+   alphafold fetch P03372 version 6
+   alphafold pae #1 palette paegreen uniprotId P03372 version 6
+   ```
 
 2. Next we load the UniProt annotation and the AlphaMissense mutation scores:
 
-    ```chimerax
-    open P03372 from uniprot format uniprot
-    open P03372 from alpha_missense format amiss
-    ```
+   ```chimerax
+   open P03372 from uniprot format uniprot
+   open P03372 from alpha_missense format amiss
+   ```
 
 3. Each residue has many possible amino acid substitutions.
    We compute the **average predicted mutation effect per residue**:
 
-    ```chimerax
-    mutationscores define avg fromScore amiss setAttribute true combine mean mutationSet P03372
-    ```
+   ```chimerax
+   mutationscores define avg fromScore amiss setAttribute true combine mean mutationSet P03372
+   ```
 
 4. Finally, we map these scores onto the protein structure:
 
-    ```chimerax
-    color byattribute r:avg palette bluered key true
-    cartoon byattribute r:avg
-    ```
+   ```chimerax
+   color byattribute r:avg palette bluered key true
+   cartoon byattribute r:avg
+   ```
 
    - In this colouring scheme:
      - **Blue residues** are more tolerant to mutation.
      - **Red residues** are predicted to be more deleterious when mutated.
 
-We can use the UniProt window to highlight important annotated regions of the protein. 
+We can use the UniProt window to highlight important annotated regions of the protein.
 We observe that mutation-sensitive residues cluster in functionally important regions of the receptor, including:
 
 - the **DNA-binding domain**
@@ -201,12 +199,12 @@ We observe that mutation-sensitive residues cluster in functionally important re
 These regions are strongly constrained because mutations there are more likely to disrupt protein function.
 
 Mapping mutation sensitivity onto the structure reveals that **deleterious mutations cluster in functional and structurally critical regions of the protein**, showing how evolutionary and structural constraints shape where mutations can occur.
-:::
+:::::
 :::
 
 ## Summary
 
-:::{.callout-tip}
+::: {.callout-tip}
 #### Key points
 
 - The functional impact of mutations often depends on their structural location.

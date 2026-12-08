@@ -1,6 +1,6 @@
 # Analysing protein-ligand interactions
 
-:::{.callout-tip}
+::: {.callout-tip}
 #### Learning Objectives
 
 - Visualise protein-ligand complexes in ChimeraX.
@@ -146,7 +146,7 @@ Distance-based selections are useful for:
 
 ## Exercises
 
-:::{.callout-exercise}
+::: {.callout-exercise}
 #### Select atoms involved in interactions
 
 In this exercise we will attempt to colour the protein atoms involved in the interactions between the ligand and the protein.
@@ -171,24 +171,23 @@ hbonds :EST reveal true log true
 contacts :EST reveal true log true
 ```
 
-Using a combination of `select` and new keywords listed below, try to: 
+Using a combination of `select` and new keywords listed below, try to:
 
 - Colour the protein atoms involved in hydrogen bonds in `darkorange`
 - Colour the protein atoms involved in contacts in `gold`
 
-Here are some useful keywords to select atoms involved in interactions: 
+Here are some useful keywords to select atoms involved in interactions:
 
 - `hbonds` selects the pseudobonds (dashed lines) representing the hydrogen bonds
 - `pbonds` selects all pseudobonds (including both hydrogen bonds and contacts)
-- `hbondatoms` selects the atoms as well as pseudobonds involved in the hydrogen bonds 
+- `hbondatoms` selects the atoms as well as pseudobonds involved in the hydrogen bonds
 - `pbondatoms` selects the atoms as well as pseudobonds involved in the contacts
 
-:::{.callout-hint}
+::::: {.callout-hint}
 Work on your selection incrementally, making use of the `select subtract` command to deselect certain items from your initial selection.
-:::
+:::::
 
-:::{.callout-answer}
-
+::::: {.callout-answer}
 We can achieve this in several incremental steps:
 
 ```chimerax
@@ -198,12 +197,12 @@ select subtract :EST
 colour sel gold
 ```
 
-- `select pbondatoms` selects all atoms and pseudobonds involved in both hydrogen bonds and contacts 
-- `select subtract pbonds` deselects the pseudobonds, leaving only the atoms selected 
-- `select subtract :EST` deselects the ligand atoms, leaving only the protein atoms selected 
-- `colour sel gold` colours the selected atoms gold 
+- `select pbondatoms` selects all atoms and pseudobonds involved in both hydrogen bonds and contacts
+- `select subtract pbonds` deselects the pseudobonds, leaving only the atoms selected
+- `select subtract :EST` deselects the ligand atoms, leaving only the protein atoms selected
+- `colour sel gold` colours the selected atoms gold
 
-Then we can repeat the same steps for hydrogen bonds: 
+Then we can repeat the same steps for hydrogen bonds:
 
 ```chimerax
 select hbondatoms
@@ -212,23 +211,20 @@ select subtract :EST
 colour sel darkorange
 select clear
 ```
-
+:::::
 :::
-:::
 
-:::{.callout-exercise}
+::: {.callout-exercise}
 #### Edit the bond representation
 
-You may notice that some contacts overlap with the hydrogen bonds. 
+You may notice that some contacts overlap with the hydrogen bonds.
 Reading the [documentation for the `size` command](https://www.cgl.ucsf.edu/chimerax/docs/user/commands/size.html), can you find a way to make the hydrogen pseudobonds thicker, so they stand out?
 
-:::{.callout-answer}
-
+::::: {.callout-answer}
 We can use the `pseudobondRadius` attribute to change the thickness of the pseudobonds, making sure to apply this only to the hydrogen bonds, using the `hbonds` selector keyword:
 
 ```chimerax
 size hbonds pseudobondRadius 0.1
 ```
-
-:::
+:::::
 :::
