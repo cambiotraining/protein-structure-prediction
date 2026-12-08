@@ -15,8 +15,9 @@ project:
 
 format:
   crit-format-html:
+    css: assets/sequence_styling.css
     syntax-definitions:
-      - chimerax.xml
+      - assets/chimerax.xml
 
 exercises:
   number: true
@@ -24,6 +25,7 @@ exercises:
 
 filters:
   - callout-exercise
+  - assets/sequence_clean.lua
 
 execute:
   freeze: auto

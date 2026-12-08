@@ -29,10 +29,10 @@ For example, a typical structural file includes:
 - experimental details
 - references to the scientific literature
 
-Without databases, each research group would store these data in its own format. 
+Without databases, each research group would store these data in its own format.
 That would make sharing and analysis very difficult.
 
-Instead, structural biology relies on **standardised repositories**. 
+Instead, structural biology relies on **standardised repositories**.
 These resources allow researchers to:
 
 - deposit newly solved structures
@@ -84,7 +84,7 @@ Each entry contains:
 - structural annotations
 - information about ligands and cofactors
 
-The PDB currently contains **hundreds of thousands of structures**. 
+The PDB currently contains **hundreds of thousands of structures**.
 These include proteins, nucleic acids, and large molecular complexes.
 
 Each entry receives a unique **four-character identifier**.
@@ -97,7 +97,7 @@ Researchers commonly refer to structures by these codes.
 
 ### AlphaFoldDB
 
-Experimental structures remain limited compared with the number of known protein sequences. 
+Experimental structures remain limited compared with the number of known protein sequences.
 This gap motivated large-scale prediction efforts.
 
 **AlphaFoldDB** provides predicted structures generated using AlphaFold.
@@ -110,13 +110,13 @@ Each AlphaFoldDB entry links directly to a **UniProt identifier**.
 These predicted models include useful information such as prediction confidence scores, which will be [discussed later](04-monomer.md).
 
 Predicted structures can often guide experiments, particularly when no experimental structure exists.
-However, they remain **computational models**, not experimental observations. 
+However, they remain **computational models**, not experimental observations.
 Researchers must always interpret them with care.
 
 ### InterPro
 
 Proteins often contain **domains** - conserved structural units that perform specific functions.
-**InterPro** collects domain annotations from many specialised databases (e.g. PFAM and CATH), integrating them into one place. 
+**InterPro** collects domain annotations from many specialised databases (e.g. PFAM and CATH), integrating them into one place.
 
 InterPro helps researchers identify:
 
@@ -181,7 +181,7 @@ Two formats dominate structural biology:
 - **PDB format**
 - **PDBx/mmCIF format**
 
-Both store the same core information. 
+Both store the same core information.
 They differ mainly in structure and flexibility.
 
 ### The PDB format
@@ -214,7 +214,7 @@ Software such as ChimeraX reads these coordinates and reconstructs the molecular
 As structures became larger and more complex, the original PDB format showed its limits.
 The **PDBx/mmCIF format** replaced it as the official standard.
 
-mmCIF files store the same information but use a more flexible table-like structure. 
+mmCIF files store the same information but use a more flexible table-like structure.
 They can represent:
 
 - very large complexes
@@ -254,13 +254,13 @@ Each entry has two parts:
 
 Example:
 
-```
+```text
 >sp|P9WF37|WHIB6_MYCTU Probable transcriptional regulator WhiB6 OS=Mycobacterium tuberculosis
 MRYAFAAEATTCNAFWRNVDMTVTALYEVPLGVCTQDPDRWTTTPDDEAKTLCRACPRRW
 LCARDAVESAGAEGLWAGVVIPESGRARAFALGQLRSLAERNGYPVRDHRVSAQSA
 ```
 
-FASTA is widely used because it is **human-readable, compact, and compatible** with most bioinformatics tools. 
+FASTA is widely used because it is **human-readable, compact, and compatible** with most bioinformatics tools.
 UniProt allows you to download protein sequences directly in FASTA format for further analysis.
 
 ## Exercises

@@ -59,7 +59,7 @@ Controls whether the model uses **structural templates**.
 
 Options:
 
-- `none` - no templates (pure de novo prediction). Fastest and ideal when no homologous structure exists. 
+- `none` - no templates (pure de novo prediction). Fastest and ideal when no homologous structure exists.
 - `pdb100` - search PDB for structural templates. Improves accuracy if close homologues exist.
 - `custom` - user-provided templates
 
@@ -119,7 +119,7 @@ It is often combined with **multiple seeds** to explore alternative conformation
 
 ## Download results
 
-After a run completes, the results can be downloaded for further analysis. 
+After a run completes, the results can be downloaded for further analysis.
 The most important outputs are:
 
 **Predicted structures**
@@ -148,7 +148,7 @@ In practice, one usually examines the **top-ranked model first**, then compare i
 
 ## Model scores
 
-AlphaFold predictions include several **confidence scores**. 
+AlphaFold predictions include several **confidence scores**.
 These scores help us estimate how reliable a predicted structure is.
 
 Broadly, these scores fall into two categories:
@@ -201,7 +201,7 @@ Typical interpretation:
 
 However, average values can hide local properties of the prediction.
 A model may have a high average pLDDT while still containing **poorly predicted loops or flexible regions**.
-Conversely, a model may have low average pLDDT while still containing **confidently predicted domains**. 
+Conversely, a model may have low average pLDDT while still containing **confidently predicted domains**.
 
 ### Local confidence scores
 
@@ -223,7 +223,7 @@ Typical interpretation:
 | 50-70 | low confidence       |
 | <50   | likely disordered    |
 
-AlphaFold stores pLDDT values in the **B-factor column** of the structure file (`.pdb`/`.cif`). 
+AlphaFold stores pLDDT values in the **B-factor column** of the structure file (`.pdb`/`.cif`).
 ChimeraX can colour residues using this information, as we will see below.
 
 #### PAE
@@ -260,7 +260,7 @@ The pLDDT, PAE, and pTM scores therefore reflect the model's **internal estimate
 The three-dimensional structures predicted by AlphaFold can be loaded into ChimeraX, along with their confidence scores.
 
 First, it is convenient to change the ChimeraX workding directory to where the data is located on the computer.
-On our training computers, this is: 
+On our training computers, this is:
 
 ```bash
 cd ~/Course_Materials
@@ -308,7 +308,7 @@ Once loaded, the structure appears in the main viewer.
 ### Colouring by confidence score
 
 AlphaFold stores **pLDDT values** in the **B-factor column** of the structure file.
-The B-factor field normally stores atomic temperature factors in experimental structures. 
+The B-factor field normally stores atomic temperature factors in experimental structures.
 AlphaFold repurposes this field to store confidence values.
 
 To colour residues by confidence:
@@ -339,7 +339,7 @@ The `key true` option opens a menu to set a legend, but can be left out if you p
 The **Predicted Aligned Error (PAE)** describes the expected positional error between pairs of residues.
 Lower values indicate higher confidence in the relative positions of those residues.
 
-The PAE matrix is stored in a text-based format called `.json`, following a naming convention matching the corresponding structure file.  
+The PAE matrix is stored in a text-based format called `.json`, following a naming convention matching the corresponding structure file.
 To load the PAE matrix in ChimeraX:
 
 ::: {.panel-tabset group="language-choice"}
@@ -358,7 +358,7 @@ alphafold pae #1 palette paegreen file p53_human/p53_monomer_af2/p53_monomer_af2
 :::
 
 ChimeraX will display the matrix as a heatmap.
-You can interactively select blocks on the heatmap, which will get highlighted in the structure. 
+You can interactively select blocks on the heatmap, which will get highlighted in the structure.
 
 ![](images/chimerax_p53_monomer_pae.gif){width=50% fig-align="center"}
 
@@ -369,44 +369,47 @@ Either by clicking the "Color PAE Domains" in the PAE menu, or by running the fo
 alphafold pae #1 colorDomains true
 ```
 
-This command analyses the PAE matrix and groups residues into **coherent domains** - regions where the model predicts low relative positional error. 
+This command analyses the PAE matrix and groups residues into **coherent domains** - regions where the model predicts low relative positional error.
 ChimeraX then colours each domain with a different colour in the structure.
 
 ![](images/chimerax_p53_monomer_domains.png){width=50% fig-align="center"}
 
-This can be very useful when analysing large proteins, especially when domain boundaries are not known in advance. 
+This can be very useful when analysing large proteins, especially when domain boundaries are not known in advance.
 In many cases the automatically identified domains correspond closely to **independently folded structural units**.
 
-ChimeraX also stores the domain assignments as an attribute (`pae_domain`). 
+ChimeraX also stores the domain assignments as an attribute (`pae_domain`).
 You can use this attribute to select or recolour individual domains later if needed.
 
 ## Exercises
 
-You are studying the evolution of the **estrogen receptor (ER)**, a nuclear hormone receptor that regulates gene expression in response to estrogen binding. 
+You are studying the evolution of the **estrogen receptor (ER)**, a nuclear hormone receptor that regulates gene expression in response to estrogen binding.
 This is a well-studied protein, with important roles in the development of sexual characteristics and in diseases such as breast cancer.
 
-In humans, two genes encode estrogen receptors: _ESR1_ and _ESR2_. 
+In humans, two genes encode estrogen receptors: _ESR1_ and _ESR2_.
 These proteins contain several well-characterised domains, including a DNA-binding domain (DBD) that recognises specific DNA sequences known as estrogen response elements (EREs), and a ligand-binding domain (LBD) that binds estrogen and other ligands.
 
 ER proteins function as dimers and regulate transcription by binding DNA and recruiting transcriptional machinery.
 
 ![Domain organisation of the estrogen receptor. Image source: Fig. 5 in [Fuentes & Silveyra 2019](https://doi.org/10.1016/bs.apcsb.2019.01.001)](https://ars.els-cdn.com/content/image/1-s2.0-S1876162319300112-f03-04-9780128155615_lrg.jpg)
 
-The structure of the human ERα ligand-binding domain has been resolved experimentally (for example PDB 1ERE). 
+The structure of the human ERα ligand-binding domain has been resolved experimentally (for example PDB 1ERE).
 In this exercise series, you will compare this experimentally determined structure with predicted structures from an evolutionarily distant species.
 
-Based on [Baker et al. (2015)](https://doi.org/10.1016/j.jsbmb.2014.10.020), the most basal lineage known to contain estrogen receptor proteins is the cephalochordate amphioxus (genus _Branchiostoma_), an invertebrate chordate that diverged before vertebrates. 
+Based on [Baker et al. (2015)](https://doi.org/10.1016/j.jsbmb.2014.10.020), the most basal lineage known to contain estrogen receptor proteins is the cephalochordate amphioxus (genus _Branchiostoma_), an invertebrate chordate that diverged before vertebrates.
 Studying the ER from amphioxus provides an opportunity to explore how conserved the structure of this protein is across deep evolutionary time.
 For example, the ligand binding domain is only around 35% identical at the sequence level compared to human.
 
-![](https://upload.wikimedia.org/wikipedia/commons/4/47/Branchiostoma_lanceolatum.jpg)
+<figure style="text-align: center;">
+   <img src="https://upload.wikimedia.org/wikipedia/commons/4/47/Branchiostoma_lanceolatum.jpg" width="400" alt="Branchiostoma lanceolatum" />
+   <figcaption><em>Branchiostoma lanceolatum.</em> Image source: <a href="https://en.wikipedia.org/wiki/Branchiostoma_lanceolatum#/media/File:Branchiostoma_lanceolatum.jpg">Wikimedia</a>.</figcaption>
+</figure>
 
 :::{.callout-exercise}
 #### Sequence retrieval
 
 Open <a href="https://www.uniprot.org/uniprotkb/B3V8B7/entry" target="_blank">UniProt entry **B3V8B7**</a>, which contains the known information for a ER protein in the species _Branchiostoma floridae_.
 
-Questions: 
+Questions:
 
 1. Examine the AlphaFoldDB structure prediction. What is your assessment of the quality of this prediction?
 
@@ -439,12 +442,27 @@ Questions:
 :::{.callout-exercise}
 #### Structure prediction with AlphaFold3 (AlphaFold Server)
 
-The predicted protein structure on AlphaFoldDB was generated using AlphaFold2. 
+The predicted protein structure on AlphaFoldDB was generated using AlphaFold2.
 We will investigate whether the prediction improves using AlphaFold3.
 
 Submit the ER protein sequence from _Branchiostoma floridae_ to the <a href="https://alphafoldserver.com" target="_blank">AlphaFold Server (AlphaFold3)</a> to predict its structure.
 
-- <a href="https://rest.uniprot.org/uniprotkb/B3V8B7.fasta" target="_blank">Link to sequence</a>
+Here is the protein sequence retrieved from [UniProt entry B3V8B7](https://www.uniprot.org/uniprotkb/B3V8B7/entry):
+
+```sequence
+MPPPKRPKNGPTRAEQFLDKPTDPLEAIIRRSLLSEPGQKQESDKSPGKSPGGSSAVPFS
+VPHGQPIMLASHMGISRSQGHQTGTRAMAQQPRHAGGSDGVHNGHTRSHQEPQQLLVGMV
+SPVMMQNGFMYHPSSVNMGEKGILHQQNMLQPHPMAHGEGGSRHKGAGQYFSSINYVPGP
+NGWAMAYPDIHIIPPQGQTPRMTTPTKAALKQSPMSPVMSVHGMRQNGRIQNGMMQQHHH
+PDILTLRNGGRIQVGQVGDLCPDQFSKGRDSPASSGSSIENNQPQVKELDNKARAVCRVC
+GDHASGFHYGVWSCEGCKAFFKRSIQQGQTDYICPGTNQCTIDRNRRKSCQACRYRKCLM
+VGMTKDGRRSGERRGPRKKRTHNQIDVSSTADSCKSSVSPLPSSASAFDKSRSASPTENN
+SFDSDGDSSTGRELRTASHQRLKALIDALDVKEGEHRGEENHPTGQQAGNWQEISNPELI
+ESVSSLVDRELTGIICWGKKIPGYSKLSLNDQVLLMESTWLDLLILDLVWCSIRHKGEKL
+LLSGGVLVNRNTISNRRNNSSGDDMEVLEMCDQILSIATKFYEFDLQRREYLCLKAITLV
+HGSLKGLESDTQVRQLQDDLTDALMDVCSERHALGSRRPAKMLLLLSHLRQVSARASSHL
+GAVRNGLKVPLYDILLDILTDQVSEGQRDQQAGHHEVASSPEKER
+```
 
 **Questions:**
 
@@ -454,14 +472,14 @@ Submit the ER protein sequence from _Branchiostoma floridae_ to the <a href="htt
 
 :::{.callout-answer}
 
-1. The prediction has a pTM = 0.38, indicating low overall confidence in the global arrangement of the protein. 
+1. The prediction has a pTM = 0.38, indicating low overall confidence in the global arrangement of the protein.
    However, several regions have high pLDDT scores, suggesting that individual domains - particularly the DNA-binding domain and ligand-binding domain - are predicted with good local confidence.
 
-2. Visual comparison suggests that the AlphaFold3 prediction is broadly similar to the AlphaFold2 model from AlphaFoldDB. 
-   Both models show well-defined domains connected by low-confidence regions. 
+2. Visual comparison suggests that the AlphaFold3 prediction is broadly similar to the AlphaFold2 model from AlphaFoldDB.
+   Both models show well-defined domains connected by low-confidence regions.
    The overall confidence remains low because large parts of the protein appear to be flexible or intrinsically disordered.
 
-3. A sensible next step would be to focus on the structured domains rather than the full-length protein. 
+3. A sensible next step would be to focus on the structured domains rather than the full-length protein.
    For example, the DNA-binding domain and ligand-binding domain could be analysed separately or compared with experimentally determined structures of homologous proteins.
 :::
 :::
@@ -469,7 +487,7 @@ Submit the ER protein sequence from _Branchiostoma floridae_ to the <a href="htt
 :::{.callout-exercise}
 #### Structure prediction with AlphaFold2 (ColabFold)
 
-ColabFold is a user-friendly implementation of AlphaFold2 that runs on Google Colab. 
+ColabFold is a user-friendly implementation of AlphaFold2 that runs on Google Colab.
 You can access it at <a href="https://colab.research.google.com/github/sokrypton/ColabFold/blob/main/AlphaFold2.ipynb" target="_blank">this Colab notebook</a>.
 
 As running predictions with the free ColabFold can take some time, for this exercise, we will explore pre-processed results from previous runs:
@@ -480,7 +498,7 @@ As running predictions with the free ColabFold can take some time, for this exer
 These predictions focused on the LBD domain of the ER from _Branchiostoma floridae_, which is annotated as residues 441-682 on UniProt B3V8B7.
 To ensure the full domain was included, a few flanking residues were included in the prediction (residues 420-705):
 
-```
+```sequence
 NSFDSDGDSSTGRELRTASHQRLKALIDALDVKEGEHRGEENHPTGQQA
 GNWQEISNPELIESVSSLVDRELTGIICWGKKIPGYSKLSLNDQVLLME
 STWLDLLILDLVWCSIRHKGEKLLLSGGVLVNRNTISNRRNNSSGDDME
@@ -491,14 +509,14 @@ NGLKVPLYDILLDILTDQVSEGQRDQQAGHHEVASSPEKER
 
 **Questions:**
 
-1. Identify the parameter values that changed between the two runs. 
+1. Identify the parameter values that changed between the two runs.
 2. Based on the quality scores for both predictions (pLDDT, PAE and pTM), which do you think gives best results?
 3. Compare the graphs with **"Predicted LDDT per position"** and **"Sequence coverage"** to assess why some regions have low pLDDT.
 4. Open the top-ranked model from run 1 in ChimeraX and explore the confidence scores and PAE matrix.
 
 :::{.callout-answer}
 
-1. Run 1 used default settings, while run 2 used the following: 
+1. Run 1 used default settings, while run 2 used the following:
 
    - `num_relax = 1` → relax only the top-ranked model
    - `template_mode = pdb100` → uses the PDB100 database to find structural templates based on sequence similarity
@@ -512,17 +530,17 @@ NGLKVPLYDILLDILTDQVSEGQRDQQAGHHEVASSPEKER
 
 These are both very similar, but run 2 has slightly higher confidence scores, suggesting it may be the better prediction.
 
-3. The **"Sequence coverage"** plot shows the multiple sequence alignment between our protein and other proteins in the database. 
+3. The **"Sequence coverage"** plot shows the multiple sequence alignment between our protein and other proteins in the database.
    There are several observations we can make:
-   
-   - In general, regions where the alignment coverage is higher, also correspond to regions with higher pLDDT. 
-     This makes sense, as the model is more confident where it found more homologous sequences in the database (i.e., more similar to the training data used in the deep learning model). 
-   - The terminal regions of the sequence we used have very low coverage. 
-     We decided to include flanking regions to the LBD annotated on UniProt to ensure the full domain was included in our analysis. 
-     This plot suggests that these flanking regions are less well conserved in evolutionary terms. 
-   - Even within the LBD region there is a "dip" in the alignment coverage at around residue 130, with a corresponding dip in pLDDT to around 60. 
-     Looking at the 3D structure, this corresponds to a hinge between two helices, which seems to have lower alignment coverage and also lower pLDDT. 
-   - The alignment coverage on the N-terminal side of this "dip" is also higher than the coverage on the C-terminal side, which also suggests different sequence conservation along the LBD sequence. 
+
+   - In general, regions where the alignment coverage is higher, also correspond to regions with higher pLDDT.
+     This makes sense, as the model is more confident where it found more homologous sequences in the database (i.e., more similar to the training data used in the deep learning model).
+   - The terminal regions of the sequence we used have very low coverage.
+     We decided to include flanking regions to the LBD annotated on UniProt to ensure the full domain was included in our analysis.
+     This plot suggests that these flanking regions are less well conserved in evolutionary terms.
+   - Even within the LBD region there is a "dip" in the alignment coverage at around residue 130, with a corresponding dip in pLDDT to around 60.
+     Looking at the 3D structure, this corresponds to a hinge between two helices, which seems to have lower alignment coverage and also lower pLDDT.
+   - The alignment coverage on the N-terminal side of this "dip" is also higher than the coverage on the C-terminal side, which also suggests different sequence conservation along the LBD sequence.
 
 4. We can open the model in ChimeraX with the following commands:
 
