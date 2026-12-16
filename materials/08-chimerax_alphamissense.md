@@ -146,6 +146,9 @@ mutationscores close
 
 In this exercise we will map predicted mutation sensitivity onto the **human estrogen receptor alpha (ERα)** structure.
 
+**Note**: Sometimes ChimeraX keeps the mutation scores from a previous protein in memory.
+If you find this is the case, you can close ChimeraX and restart it to start with an entirely fresh session.
+
 **Tasks:**
 
 1. Load the AlphaFold model for human ERα (UniProt: **P03372**) together with the predicted alignment error (PAE).

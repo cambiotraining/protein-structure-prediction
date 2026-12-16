@@ -211,7 +211,7 @@ RLKALIDALDVKEGEHRGEENHPTGQQAGNWQEISNPELIESVSSLVDRELTGIICWGKKIPGYSKLSLNDQVLLMESTW
 
 2. Comparison with ColabFold:
 
-   - The top-ranked model from ColabFold () had the following global scores:
+   - The top-ranked model from ColabFold (`rank_001_alphafold2_multimer_v3_model_4_seed_000`) had the following global scores:
      - average pLDDT = 84.9
      - pTM=0.895
      - ipTM=0.884

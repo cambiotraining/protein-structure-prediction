@@ -228,7 +228,7 @@ cofr :EST
 
 ## Delete objects
 
-You can use the `delete` command to remove parts of your struture from view.
+You can use the `delete` command to remove parts of your structure from view.
 In our example, the 1ERE structure contains 6 repeated chains (A-F).
 To only keep chain A and delete the rest:
 
@@ -283,22 +283,11 @@ sequence chain /A
 
 ![](images/chimerax_1ere_sequence.png)
 
-- Click residues in the sequence to select them in 3D.
-
-- Selected residues are highlighted in green.
-
-- Secondary structure is colour-coded: α-helix (yellow), β-strand (blue).
-
-- Missing residues appear in black boxes.
-
-- Residue numbers correspond to the UniProt numbering.
-
-- Selected residues are <mark style="background-color: #b0eb99">highlighted in green</mark>.
-
-- Secondary structure is colour-coded: <mark style="background-color: #eafeff">β-strand in blue</mark> and <mark style="background-color: #fdffd1">α-helix in yellow</mark>.
-
-- Missing residues appear in black boxes.
+- Click residues in the sequence to select them in 3D; selected residues are <span style="background-color: #93ed97; padding: 2px 4px;">highlighted in green</span>.
+- Secondary structure is colour-coded: <span style="border: 1px solid #b8d1d1; background-color: #e0ffff; padding: 3px 6px;">β-strand in blue</span> and <span style="border: 1px solid #d8a43d; background-color: #ffffcf; padding: 3px 6px;">α-helix in yellow</span>.
+- Missing residues appear in <span style="border: 1px solid black; padding: 3px 6px;">black boxes</span>.
   These often correspond to disordered regions or flexible termini that could not be resolved in the protein structure.
+- Residue numbers correspond to the UniProt numbering.
 
 ## Structural representations
 
@@ -354,7 +343,7 @@ Proteins can be represented visually in different ways.
   - Colour the `muts` selection blue.
   - Colour the ligand (EST) red.
 
-![Example representation of the 1ERE structure: protein secondary structure shown as cartoon; EST ligand shown in red with sphere-stype atoms; residues 538-546 highlighted in yellow with stick-style atoms; mutations of interest in blue with stick-style atoms.](images/chimerax_1ere_cartoon.png){width=50%}
+![Example representation of the 1ERE structure: protein secondary structure shown as cartoon; EST ligand shown in red with sphere-style atoms; residues 538-546 highlighted in yellow with stick-style atoms; mutations of interest in blue with stick-style atoms.](images/chimerax_1ere_cartoon.png){width=50%}
 
 ## Surface representation
 
@@ -426,7 +415,7 @@ save 1ERE_annotated.pdb
 save 1ERE_annotated.cif
 ```
 
-This allows using ChimeraX to convert between struture formats: open a `.pdb` file and save as `.cif`, or vice-versa.
+This allows using ChimeraX to convert between structure formats: open a `.pdb` file and save as `.cif`, or vice-versa.
 
 ## Exercises
 
@@ -576,13 +565,13 @@ color :EST red
 
 Try to recreate this view of the murine AA amyloid fibril (PDB: **6DSO**):
 
-![_Mus musculus_ AA amyloid fibril.](images/chimerax_6DSO_exercise.png)
+![*Mus musculus* AA amyloid fibril.](images/chimerax_6DSO_exercise.png)
 
 ::::: {.callout-answer}
 This gets us close:
 
 ```chimerax
-close 
+close
 open 6DSO
 hide atoms
 show cartoon
@@ -598,7 +587,7 @@ The default colour palette doesn't exactly match the colours shown in the image,
 
 Try and recreate this RCSB-PDB molecule of month view (PDB: 1AOI):
 
-![Complex between the _Xenopus_' nucleosome (purple) with DNA (orange) wrapped around it. Image source: [RCSB PDB Molecule of the Month: Nucleosome](https://pdb101.rcsb.org/motm/7)](https://cdn.rcsb.org/pdb101/motm/7/1aoi.gif)
+![Complex between the *Xenopus*' nucleosome (purple) with DNA (orange) wrapped around it. Image source: [RCSB PDB Molecule of the Month: Nucleosome](https://pdb101.rcsb.org/motm/7)](https://cdn.rcsb.org/pdb101/motm/7/1aoi.gif)
 
 Make sure to colour each DNA chain slightly differently.
 You can use `log chains` to find out which chains correspond to the protein and which are the DNA.

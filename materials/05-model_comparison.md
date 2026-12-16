@@ -40,7 +40,7 @@ SLC52A2 is a **membrane transporter for vitamin B2 (riboflavin)**.
 Mutations in this protein can cause a childhood-onset neurological disorder called **Brown-Vialetto-Van Laere syndrome**.
 
 Many of these mutations reduce protein expression, or riboflavin transport activity.
-At present, **no experimentally determined structure** exists for the human protein.
+Althought its structure was recently determined ([PDB: 8XSM](https://www.rcsb.org/structure/8XSM)), we will use it as an example of a protein that has been predicted by AlphaFold, but for which no experimental structure was available at the time of prediction.
 This makes it a good example for exploring how predicted structures can be evaluated using structural comparisons.
 
 First, we load the AlphaFold prediction from AlphaFoldDB:
