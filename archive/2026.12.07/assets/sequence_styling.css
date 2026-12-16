@@ -1,0 +1,61 @@
+
+/*-- Biological sequence blocks ------------------------------------------*/
+
+/* Common styling */
+pre.dna,
+pre.protein,
+pre.sequence {
+  position: relative;
+  background-color: #f5f5f5;
+  font-family: SFMono-Regular, Menlo, Monaco, Consolas,
+               "Liberation Mono", "Courier New", monospace;
+  line-height: 1.45;
+
+  /* Space for the label */
+  padding-top: 1.8em;
+
+  /* Enable wrapping */
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  overflow-x: hidden;
+}
+
+/* Ensure inner code element also wraps */
+pre.dna code,
+pre.protein code,
+pre.sequence code {
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* Common label styling */
+pre.dna::before,
+pre.protein::before,
+pre.sequence::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-color: #106470;
+  color: #ffffff;
+  font-size: 0.75em;
+  font-family: sans-serif;
+  padding: 2px 6px;
+  border-bottom-right-radius: 4px;
+}
+
+/* DNA label */
+pre.dna::before {
+  content: "DNA";
+}
+
+/* Protein label */
+pre.protein::before {
+  content: "Protein";
+}
+
+/* General sequence label */
+pre.sequence::before {
+  content: "Sequence";
+}
