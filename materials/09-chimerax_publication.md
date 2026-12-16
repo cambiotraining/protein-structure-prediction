@@ -35,7 +35,7 @@ This visualisation combines several features to highlight the interaction betwee
 Below are the commands used to generate the figure:
 
 ```chimerax
-close
+close session
 open 4J26
 delete /A,I
 set bgcolor white
@@ -390,7 +390,7 @@ Try to recreate this view of the Oestrogen Receptor complexed with different lig
 We start by opening the structures of interest:
 
 ```chimerax
-close
+close session
 open 1GWR
 open 5W9C
 open 4XI3
@@ -493,7 +493,7 @@ ffmpeg \
   -vf "crop=iw*0.5:ih*0.90,scale=512:-1" \
   -ss 00:00:00 \
   4j26_roll.gif
-  
+
 ffmpeg \
   -i 4j26_rock.mp4 \
   -r 15 \
@@ -507,19 +507,19 @@ ffmpeg \
   -vf "crop=iw*0.6:ih*0.95,scale=512:-1" \
   -ss 00:00:00 \
   4j26_views.gif
-  
+
 ffmpeg \
   -i 4j26_views_rock.mp4 \
   -r 15 \
   -vf "crop=iw*0.6:ih*0.95,scale=512:-1" \
   -ss 00:00:00 \
   4j26_views_rock.gif
-  
+
 ffmpeg \
   -i er_amphioxus_alignment_roll.mp4 \
   -r 15 \
   -vf "scale=512:-1" \
   -ss 00:00:00 \
   er_amphioxus_alignment_roll.gif
-``` 
+```
 -->

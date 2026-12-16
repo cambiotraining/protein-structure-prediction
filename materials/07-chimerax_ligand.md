@@ -42,7 +42,7 @@ The same tools we use here also apply to:
 We begin by loading the structure and keeping a single chain for clarity.
 
 ```chimerax
-close
+close session
 open 1ERE
 delete #1/B-F
 ```
@@ -156,7 +156,7 @@ In this exercise we will attempt to colour the protein atoms involved in the int
 Start your session using the following code, which will show the ligand and the residues within 5 Å of the ligand, as well as the hydrogen bonds and contacts between the ligand and the protein.
 
 ```chimerax
-close
+close session
 open 1ERE
 delete #1/B-F
 style protein ball

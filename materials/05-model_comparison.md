@@ -46,7 +46,7 @@ This makes it a good example for exploring how predicted structures can be evalu
 First, we load the AlphaFold prediction from AlphaFoldDB:
 
 ```chimerax
-close
+close session
 alphafold fetch Q9HAB3 version 6
 hide atoms
 color #1 salmon
@@ -270,7 +270,7 @@ We will now align and compare this model with the prediction available in AlphaF
 Run the following code in ChimeraX to open and align the two models:
 
 ```chimerax
-close
+close session
 cd ~/Course_Materials/er_amphioxus/full_monomer_af3
 open fold_er_amphioxus_full_monomer_af3_model_0.cif
 alphafold fetch B3V8B7 version 6
@@ -330,13 +330,13 @@ We can use this ensemble of models to evaluate how consistent the predicted stru
 Run the following commands in ChimeraX to open the models and align them:
 
 ```chimerax
-close
+close session
 cd ~/Course_Materials/er_amphioxus/lbd_monomer_af2_run2/
 open *unrelaxed*.pdb
 mm #2-20 to #1
 ```
 
-- `close` starts a new ChimeraX session.
+- `close session` starts a new ChimeraX session.
 - `cd` moves to the directory containing the prediction outputs.
 - `open` loads all structure files matching the pattern `*unrelaxed*.pdb` (the `*` is known as a "wildcard" and matches any characters in the file names).
 - `mm` (MatchMaker) sequentially aligns models `#2-20` to model `#1`, which is used as the reference structure.
@@ -380,7 +380,7 @@ The PDB entry contains three assemblies of the receptor as a homodimer (i.e. a t
 For simplicity, we will keep only one chain for the comparison:
 
 ```chimerax
-close
+close session
 open 1ERE
 delete /B-F
 hide atoms

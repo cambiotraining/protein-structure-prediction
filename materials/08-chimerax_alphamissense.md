@@ -162,7 +162,7 @@ What parts of the protein appear most sensitive to mutation?
 1. We first load the AlphaFold structure and its associated PAE matrix:
 
    ```chimerax
-   close
+   close session
    alphafold fetch P03372 version 6
    alphafold pae #1 palette paegreen uniprotId P03372 version 6
    ```

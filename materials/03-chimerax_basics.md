@@ -425,7 +425,7 @@ This allows using ChimeraX to convert between structure formats: open a `.pdb` f
 Start a new session with the 1ERE structure (Human estrogen receptor):
 
 ```chimerax
-close
+close session
 open 1ere
 ```
 
@@ -464,7 +464,7 @@ Write the `select` commands to achieve the following:
 Start a new session with chain A of 1ERE (Human estrogen receptor):
 
 ```chimerax
-close
+close session
 open 1ere
 delete #1/B-F
 ```
@@ -503,7 +503,7 @@ view :353,394,524,525
 Starting from this view of chain A of 1ERE:
 
 ```chimerax
-close
+close session
 open 1ere
 delete #1/B-F
 hide atoms
@@ -571,7 +571,7 @@ Try to recreate this view of the murine AA amyloid fibril (PDB: **6DSO**):
 This gets us close:
 
 ```chimerax
-close
+close session
 open 6DSO
 hide atoms
 show cartoon
@@ -596,7 +596,7 @@ You can use `log chains` to find out which chains correspond to the protein and 
 This gets us close to the visualisation:
 
 ```chimerax
-close
+close session
 open 1AOI
 surface protein
 surface nucleic
@@ -633,7 +633,7 @@ It might be hard to recreate exactly the same view, but here are some guidelines
 We start by opening the structure and hiding the atoms, then showing the surface representation of the protein with a transparency of 60%, and showing the CA atoms coloured cyan:
 
 ```chimerax
-close
+close session
 open 1SU4
 hide cartoon
 hide atoms

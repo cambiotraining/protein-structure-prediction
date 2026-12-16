@@ -549,7 +549,7 @@ These are both very similar, but run 2 has slightly higher confidence scores, su
 4. We can open the model in ChimeraX with the following commands:
 
    ```bash
-   close
+   close session
    cd ~/Course_Materials/er_amphioxus/lbd_monomer_af2_run1/
    open er_amphioxus_lbd_monomer_af2_run1_a80a1_unrelaxed_rank_001_alphafold2_ptm_model_2_seed_000.pdb
    colour byattribute bfactor palette alphafold

@@ -233,7 +233,7 @@ We will examine the **interface residues** in more detail using the PAE matrix f
 Load one of the AlphaFold predictions into a new ChimeraX session (the code below loads the AlphaFold3 prediction):
 
 ```chimerax
-close
+close session
 cd ~/Course_Materials/er_amphioxus/lbd_homodimer_af3
 open fold_er_amphioxus_lbd_homodimer_af3_model_0.cif
 alphafold pae #1 palette paegreen file fold_er_amphioxus_lbd_homodimer_af3_full_data_0.json
@@ -319,7 +319,7 @@ This illustrates how co-folding with binding partners can resolve otherwise ambi
 4. Load the co-folded complex in ChimeraX to inspect the predicted structure.
 
    ```chimerax
-   close
+   close session
    cd ~/Course_Materials/er_amphioxus/full_homodimer_dna_complex_af3/
    open fold_er_amphioxus_full_homodimer_dna_complex_af3_model_0.cif
    color bychain
@@ -389,7 +389,7 @@ The domains only adopt a stable relative orientation when DNA is present, and in
 Open the AlphaFold3 prediction of the full complex:
 
 ```chimerax
-close
+close session
 cd ~/Course_Materials/er_amphioxus/full_homodimer_dna_complex_af3/
 open fold_er_amphioxus_full_homodimer_dna_complex_af3_model_0.cif
 color bychain

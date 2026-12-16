@@ -3,8 +3,8 @@
 :::{.callout-exercise}
 #### gp2 bacteriophage homodimer
 
-One of the competition proteins in CASP15 was a recently resolved bacteriophage protein (gp2/ChmB). 
-It forms part of a “phage nucleus” that protects its DNA from the host’s DNA-targeting immune response. 
+One of the competition proteins in CASP15 was a recently resolved bacteriophage protein (gp2/ChmB).
+It forms part of a “phage nucleus” that protects its DNA from the host’s DNA-targeting immune response.
 
 Enustun et al. 2023 describe the formation of a homodimer by this protein.
 
@@ -12,7 +12,7 @@ Use AlphaFold3 to create a prediction for this homodimer. Assess its quality bas
 Visually compare your prediction with the experimental structure on PDB 7UYX. Pay particular attention to the β sheets where confidence is lower - does the prediction match the experimental structure?
 
 ```chimerax
-close
+close session
 cd ~/Course_Materials/gp2_bacteriophage/
 open 7UYX
 select #1/A-B

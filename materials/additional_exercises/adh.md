@@ -1,31 +1,31 @@
 # Alcohol dehydrogenase {.unnumbered}
 
-You are researching the salt-loving archaeon _Halorubrum lacusprofundi_, which survives in highly saline Antarctic lakes. 
+You are researching the salt-loving archaeon _Halorubrum lacusprofundi_, which survives in highly saline Antarctic lakes.
 To better understand its metabolism, you decide to compare the structure of a alcohol dehydrogenase from _H. lacusprofundi_ (UniProt ID: **B9LTJ0**) to a homologous structure from a non-halophilic organism.
 
-Alcohol dehydrogenases are widespread metabolic enzymes used to break down alcohols that are toxic to the cell. 
+Alcohol dehydrogenases are widespread metabolic enzymes used to break down alcohols that are toxic to the cell.
 They use NAD+ as a cofactor, which gets reduced to NADH during the reaction.
 
 :::{.callout-exercise}
 #### Novel structure comparison
 
-Your tasks are to: 
+Your tasks are to:
 
 1. Import and assess the structure prediction quality for the _H. lacusprofundi_ alcohol dehydrogenase in **ChimeraX**.
    - We provide pre-processed predictions for AlphaFold2 in `<TODO: folder>`. Optionally, you can run a new prediction using AlphaFold Server.
 
 2. Search for homologous structures in the PDB using **FoldSeek**, and choose a solved structure complexed with cofactor NADH to compare it to.
 
-3. Open the predicted structure and the chosen PDB structure in ChimeraX, and align the two structures to each other. 
+3. Open the predicted structure and the chosen PDB structure in ChimeraX, and align the two structures to each other.
 
-4. Examine if there is good alignment in the region containing the NADH binding site of the homolog, considering both the RMSD alignment score and the pLDDT prediction score. 
+4. Examine if there is good alignment in the region containing the NADH binding site of the homolog, considering both the RMSD alignment score and the pLDDT prediction score.
 
 :::{.callout-answer}
 
 1. We import the predicted structure into ChimeraX:
 
     ```chimerax
-    close
+    close session
     cd ~/Course_Materials/TODO
     open B9LTJ0_af3/fold_B9LTJ0_af3_model_0.cif
     alphafold pae #1 palette paegreen file B9LTJ0_af3/fold_B9LTJ0_af3_full_data_0.json
@@ -69,7 +69,7 @@ colour byattribute bfactor #1 palette alphafold key true
 
 We can see that, in general, the model is confident in the region around the NADH binding site, with pLDDT scores above 0.7.
 
-Finally, we create a view with the protein surface shown to see if the NADH molecule fits in a pocket within the predicted structure: 
+Finally, we create a view with the protein surface shown to see if the NADH molecule fits in a pocket within the predicted structure:
 
 ```chimerax
 surface hide
