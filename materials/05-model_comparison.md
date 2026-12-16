@@ -89,7 +89,7 @@ The results table includes:
 - **Alignment:** Clicking this button will display the sequence alignment between the query and the hit, along with a superposition of the two structures.
 
 The top hits often include structures with similar folds, even if their sequences are very different.
-For example, one of the top hits for SLC52A2 the Human equilibrative nucleoside transporter-1 (PDB **6OB6**), which shares only ~12% sequence identity with SLC52A2.
+For example, one of the top hits for SLC52A2 is the Human equilibrative nucleoside transporter-1 (PDB **6OB6**), which shares only ~12% sequence identity with SLC52A2.
 
 The structural alignment provides two scores:
 
