@@ -54,9 +54,9 @@
 
 **RMSD (Root Mean Square Deviation)** - A measure of the average distance between atoms (usually backbone atoms) of two superimposed protein structures, used to assess structural similarity.
 
-**pLDDT (predicted Local Distance Difference Test)** - A confidence score provided by AlphaFold for each residue in a predicted protein structure, indicating the reliability of the prediction.
+**pLDDT (predicted Local Distance Difference Test)** - A confidence score provided by AlphaFold to estimate the local accuracy of a predicted molecular structure. The score varies between 0-100, with higher scores indicating greater confidence. AlphaFold2 calculates pLDDT per residue, whereas AlphaFold3 calculates it per individual atom.
 
-**pTM (predicted Template Modelling score)** - A confidence score provided by AlphaFold-Multimer for predicted protein complexes, indicating the reliability of the overall quaternary structure prediction.
+**pTM (predicted Template Modelling score)** - A global confidence score provided for predicted proteins and protein complexes, indicating the reliability of the overall quaternary structure prediction.
 
 **ipTM (interface predicted Template Modelling score)** - A confidence score provided by AlphaFold-Multimer that specifically assesses the quality of the predicted interfaces between subunits in a protein complex.
 

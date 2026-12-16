@@ -66,7 +66,7 @@ Several scores help us assess this.
 
 ### pLDDT
 
-As for monomers, **pLDDT** reports local confidence in the structure of each residue.
+As for monomers, **pLDDT** reports local confidence in the structure of each residue (AlphaFold2) or atom (AlphaFold3).
 High pLDDT values indicate that the model is confident in the **local geometry of the fold**.
 
 However, high pLDDT **does not guarantee that the interface is correct**.
@@ -124,7 +124,7 @@ After the prediction completes, the results include:
 
 - predicted structure files
 - global scores (pTM and ipTM)
-- per-residue confidence (pLDDT)
+- per-atom confidence (pLDDT)
 - PAE matrices
 
 These outputs can be explored directly on the server or downloaded for visualisation in ChimeraX.

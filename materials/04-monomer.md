@@ -161,11 +161,11 @@ Broadly, these scores fall into two categories:
 Both are useful, but they answer different questions.
 The following table summarises these scores, with details in the following sections:
 
-  | Metric | What it measures             | Range         | Interpretation                                                              |
-  | ------ | ---------------------------- | ------------- | --------------------------------------------------------------------------- |
-  | pLDDT  | Local per-residue confidence | 0-100         | High = accurate local geometry<br>Low = uncertain or disordered region      |
-  | PAE    | Pairwise positional error    | angstroms (A) | Low = confident domain relationships<br>High = uncertain domain orientation |
-  | pTM    | Global fold accuracy         | 0-1           | >0.5 → overall fold likely correct<br><0.5 → unreliable model               |
+  | Metric | What it measures                      | Range         | Interpretation                                                              |
+  | ------ | ----------------------------          | ------------- | --------------------------------------------------------------------------- |
+  | pLDDT  | Local per-residue/per-atom confidence | 0-100         | High = accurate local geometry<br>Low = uncertain or disordered region      |
+  | PAE    | Pairwise positional error             | angstroms (A) | Low = confident domain relationships<br>High = uncertain domain orientation |
+  | pTM    | Global fold accuracy                  | 0-1           | >0.5 → overall fold likely correct<br><0.5 → unreliable model               |
 
 ### Global confidence scores
 
@@ -189,7 +189,7 @@ This score is particularly useful when comparing **multiple predicted models**.
 
 #### Average pLDDT
 
-Although pLDDT is calculated **per residue**, some tools (such as ColabFold) also report the **average pLDDT** across the entire structure.
+Although pLDDT is calculated **per residue** (AlphaFold2) or **per atom** (AlphaFold3), tools such as ColabFold also report the **average pLDDT** across the entire structure.
 This value provides a quick summary of model quality.
 
 Typical interpretation:
@@ -212,11 +212,9 @@ These scores help identify flexible loops, disordered regions, or uncertain doma
 
 #### pLDDT
 
-The **predicted Local Distance Difference Test (pLDDT)** measures confidence **for each residue**.
+The **predicted Local Distance Difference Test (pLDDT)** measures the local confidence in the model prediction, with scores ranging from **0 to 100**.
 
-Scores range from **0 to 100**.
-
-Typical interpretation:
+Here is the typical interpretation of this score:
 
   | pLDDT | Confidence           |
   | ----- | -------------------- |
@@ -227,6 +225,14 @@ Typical interpretation:
 
 AlphaFold stores pLDDT values in the **B-factor column** of the structure file (`.pdb`/`.cif`).
 ChimeraX can colour residues using this information, as we will see below.
+
+Although its interpretation is similar, AlphaFold2 and AlphaFold3 differ in how this score is calculated and reported:
+
+- AlphaFold2 calculates pLDDT **for each residue**, focusing on the relative positioning of Cα atoms (the backbone of the protein).
+  This means that all atoms of a given residue are assigned the same pLDDT value.
+- AlphaFold3 calculates pLDDT at the individual atom level.
+  This means that atoms belonging to the same amino acid residue may have different confidence scores.
+  Furthermore, AlphaFold3 extends pLDDT to other molecular components, including nucleic acids and ligands.
 
 #### PAE
 
