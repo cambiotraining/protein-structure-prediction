@@ -5,7 +5,7 @@
 ::: {.callout-tip}
 #### Downloading the slides
 
-The original presentation can be found <a href="https://docs.google.com/presentation/d/1TqGs8-I0GGBwgruWjZGfWfhjmQFYy4e9_ViCtn25XSc/edit?usp=sharing" target="_blank">here</a>, where it can be easily downloaded in different formats (File > Download).
+The original presentation can be found <a href="https://docs.google.com/presentation/d/1UMTRoXTdO-5kdCw7TV5GgQNFN1dfN1JYFD_dyNhUlmI/edit?usp=sharing" target="_blank">here</a>, where it can be easily downloaded in different formats (File > Download).
 :::
 
 <style>
@@ -23,5 +23,5 @@ The original presentation can be found <a href="https://docs.google.com/presenta
 </style>
 
 <div class="slide-container">
-<iframe src="https://docs.google.com/presentation/d/e/2PACX-1vQi2Lu1U9nO7AB55NqILMnsZ2BXiWEt2ty-jQM0JGPHNAS7sJFyW_fE9rY3kBflEJFfs4jkRA3q1kMy/pubembed?start=false&loop=false&delayms=60000" frameborder="0" allowfullscreen="true" mozallowfullscreen="true" webkitallowfullscreen="true"></iframe>
+<iframe src="https://docs.google.com/presentation/d/e/2PACX-1vTyoxXLDyHXJ1eyZvicIZvBfWtPIo-SkBQ3_EKl3X1x0fU_RIs7m194OabaIMqBI_rtDbSqFGF21TXK/pubembed?start=false&loop=false&delayms=60000" frameborder="0" allowfullscreen="true" mozallowfullscreen="true" webkitallowfullscreen="true"></iframe>
 </div>
