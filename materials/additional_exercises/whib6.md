@@ -29,7 +29,7 @@ In this exercise series, you will:
 
 We can find this protein in UniProt with the accession number P9WF37.
 
-- In the **Sequence** section we can see the protein is 116 amino acids long. 
+- In the **Sequence** section we can see the protein is 116 amino acids long.
   We could use the **Download** button to obtain the sequence in FASTA format:
 
     ```
@@ -59,7 +59,7 @@ Questions:
 
 :::{.callout-answer}
 
-After running the prediction we can see that: 
+After running the prediction we can see that:
 
 1. The predicted template modeling (pTM) score was 0.63. As this is above 0.5, we may conclude the overall confidence of the model is good.
 
@@ -73,10 +73,10 @@ After running the prediction we can see that:
 :::{.callout-exercise}
 #### Structure prediction with ColabFold (AlphaFold2)
 
-AlphaFold3 predictions are convenient to run using the AlphaFold Server. 
+AlphaFold3 predictions are convenient to run using the AlphaFold Server.
 However, many researchers still use **AlphaFold2 implementations such as ColabFold**, which allow more control over prediction parameters.
 
-ColabFold is a user-friendly implementation of AlphaFold2 that runs on Google Colab. 
+ColabFold is a user-friendly implementation of AlphaFold2 that runs on Google Colab.
 You can access it at <a href="https://colab.research.google.com/github/sokrypton/ColabFold/blob/main/AlphaFold2.ipynb" target="_blank">this Colab notebook</a>.
 
 As running predictions with the free ColabFold can take some time, for this exercise, we will explore pre-processed results from previous runs:
@@ -86,14 +86,14 @@ As running predictions with the free ColabFold can take some time, for this exer
 
 **Questions:**
 
-1. Identify the parameter values that changed between the two runs. 
+1. Identify the parameter values that changed between the two runs.
 2. Based on the quality scores for both predictions (pLDDT, PAE and pTM), which do you think gives best results?
 3. Looking at the results for run 2, what can you conclude about the predictions from the five AlphaFold2 models?
 4. Optional: open the top-ranked model from run 1 in ChimeraX and explore the confidence scores and PAE matrix.
 
 :::{.callout-answer}
 
-1. Run 1 used default settings, while run 2 used the following: 
+1. Run 1 used default settings, while run 2 used the following:
   - `num_relax` = 1 (relax only the top-ranked model)
   - `template_mode` = pdb100 (uses the PDB100 database to find structural templates based on sequence similarity)
   - `num_seeds` = 4 (to generate a few models and choose the one with highest quality)
@@ -127,7 +127,7 @@ These are both very similar, but run 2 has slightly higher confidence scores, su
 :::{.callout-exercise}
 #### Comparing two model predictions
 
-In the previous exercises we generated predictions for WhiB6 using both AlphaFold2 and AlphaFold3. 
+In the previous exercises we generated predictions for WhiB6 using both AlphaFold2 and AlphaFold3.
 We will now compare the best-ranked models from each method by aligning them in ChimeraX.
 
 Run the following code in ChimeraX, which will open and align these models:
@@ -148,14 +148,14 @@ mm #2 to #1
 
 :::{.callout-answer}
 
-1. Comparing these two predictions, we can conclude that: 
+1. Comparing these two predictions, we can conclude that:
 
    - The core of the protein is very similar across the two models, with a similar fold and secondary structure elements.
    - The N-terminus and C-terminus are variable across the two models:
      - The AlphaFold3 model predicted a secondary structure element (α-helix) in the N-terminus, which the AlphaFold2 model did not.
      - Conversely, the AlphaFold2 model predicted a secondary structure element (α-helix) in the C-terminus, which the AlphaFold3 model did not.
 
-2. The differences between the two models are mainly in regions with low pLDDT and PAE scores, while the core of the protein is very consistent between the two. 
+2. The differences between the two models are mainly in regions with low pLDDT and high PAE scores (i.e. low-confidence regions), while the core of the protein is very consistent between the two.
    The pTM scores for the two models are also identical (0.63), suggesting similar overall confidence in the predicted fold.
    Therefore, in this case, it probably does not matter which model we choose to work with.
 
@@ -175,7 +175,7 @@ mm #2 to #1
 :::{.callout-exercise}
 #### Comparing multiple models
 
-AlphaFold2 generates multiple predictions for each sequence using different neural network models and random seeds. 
+AlphaFold2 generates multiple predictions for each sequence using different neural network models and random seeds.
 Comparing these predictions can help assess the **robustness of the predicted structure**.
 
 In this exercise we will compare several predictions generated with different random seeds.
@@ -196,17 +196,17 @@ mm #2-4 to #1
 - We `open` all the models that correspond to model 4 (with different seeds) using the `*` wildcard.
 - We use `mm` (MatchMaker) to align several models `#2-4` to model 1 (`to #1`), which we use as a reference.
 
-Questions: 
+Questions:
 
 1. What can you conclude about the prediction consistency across the different seeds?
 2. Following a similar code as above, start a new session to compare the outputs of the five AlphaFold2 models (1-5) for seed 000.
 
 :::{.callout-answer}
 
-1. Running the code given, which compares the four random seed predictions for `model_4`, we can see that: 
+1. Running the code given, which compares the four random seed predictions for `model_4`, we can see that:
 
-   - The main source of variation is in the N-terminus, which might be disordered and thus does not align well across the different seeds. 
-   - The C-terminus, although having low pLDDT scores, seems to be more consistent across the different seeds. 
+   - The main source of variation is in the N-terminus, which might be disordered and thus does not align well across the different seeds.
+   - The C-terminus, although having low pLDDT scores, seems to be more consistent across the different seeds.
 
 2. We can adapt the code to compare the top-ranked models from each of the five AlphaFold2 models (with seed 000):
 
@@ -228,30 +228,30 @@ Questions:
 :::{.callout-exercise}
 #### whiB6 bound to sigAr4-RNAP
 
-So far we have analysed WhiB6 as an isolated protein. 
+So far we have analysed WhiB6 as an isolated protein.
 However, transcriptional regulators typically function as part of **larger molecular complexes**.
 
 In this exercise we will analyse WhiB6 in complex with RNA polymerase and a sigma factor using both experimental and predicted structures.
 
-On PDB entry [8D5V](https://www.rcsb.org/structure/8D5V), **whiB6** is available as a complex with **sigAr4-RNAP**: a fusion protein of SigmaA region 4 (sigAr4) and the tip of RNA polymerase (RNAP). 
+On PDB entry [8D5V](https://www.rcsb.org/structure/8D5V), **whiB6** is available as a complex with **sigAr4-RNAP**: a fusion protein of SigmaA region 4 (sigAr4) and the tip of RNA polymerase (RNAP).
 This complex is used to study whiB6's role in transcription.
 
 These proteins were used in the CASP15 competition to test multimer prediction algorithms, and we will try to recreate the predictions for this complex using ColabFold and AlphaFold3.
 
 - Use <a href="https://alphafoldserver.com" target="_blank">AlphaFold Server (AlphaFold3)</a> to create a prediction for this heterodimer. Assess its quality based on global (pTM, ipTM) and local (pLDDT, PAE) scores.
   - You can obtain the sequences from the [PDB entry here](https://www.rcsb.org/fasta/entry/8D5V/display).
-- Compare the result with <a href="https://colab.research.google.com/drive/12U_p6XMyQg4_-zFv382jr437LE6-tRJq?usp=sharing" target="_blank">this preprocessed ColabFold prediction</a> in terms of global scores, but also local regions where each model may have lower confidence. 
+- Compare the result with <a href="https://colab.research.google.com/drive/12U_p6XMyQg4_-zFv382jr437LE6-tRJq?usp=sharing" target="_blank">this preprocessed ColabFold prediction</a> in terms of global scores, but also local regions where each model may have lower confidence.
 - Load the experimental structure (8D5V) and the two models into ChimeraX. Compare the predicted interfaces with the experimental one, and note any differences.
 
 :::{.callout-answer}
 
 - For the AlphaFold3 model:
   - pTM = 0.76 indicating a high confidence in the overall fold of the complex.
-  - ipTM = 0.78 indicating a high confidence in the interaction between the two chains. 
+  - ipTM = 0.78 indicating a high confidence in the interaction between the two chains.
 
 - For the ColabFold model: pTM = 0.766 and ipTM=0.792, which is very similar to the AlphaFold3 confidence scores.
 
-- We load the structures into ChimeraX with the following code: 
+- We load the structures into ChimeraX with the following code:
 
 ```chimerax
 close
